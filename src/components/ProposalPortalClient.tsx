@@ -113,15 +113,55 @@ export default function ProposalPortalClient({
     return num.toLocaleString("tr-TR") + " TL";
   };
 
-  const monthlyNum = parseFloat(String(proposal.monthlyPrice || 35000));
-  const yearlyNum = parseFloat(String(proposal.yearlyPrice || 350000));
-  const setupNum = parseFloat(String(proposal.setupFee || 100000));
+  const monthlyNum =
+    proposal.monthlyPrice !== undefined && !isNaN(Number(proposal.monthlyPrice))
+      ? Math.max(0, parseFloat(String(proposal.monthlyPrice)))
+      : 35000;
+  const yearlyNum =
+    proposal.yearlyPrice !== undefined && !isNaN(Number(proposal.yearlyPrice))
+      ? Math.max(0, parseFloat(String(proposal.yearlyPrice)))
+      : 350000;
+  const setupNum =
+    proposal.setupFee !== undefined && !isNaN(Number(proposal.setupFee))
+      ? Math.max(0, parseFloat(String(proposal.setupFee)))
+      : 100000;
+  const setupDiscountPct =
+    proposal.setupDiscount !== undefined && !isNaN(Number(proposal.setupDiscount))
+      ? Math.min(100, Math.max(0, parseFloat(String(proposal.setupDiscount))))
+      : 0;
+  const finalSetupNum = Math.round(setupNum * (1 - setupDiscountPct / 100));
 
   const monthlyPriceStr = formatTL(monthlyNum);
   const yearlyPriceStr = formatTL(yearlyNum);
   const setupFeeStr = formatTL(setupNum);
+  const finalSetupFeeStr = formatTL(finalSetupNum);
   const yearlyTotalFromMonthly = formatTL(monthlyNum * 12);
-  const yearlySavings = formatTL(monthlyNum * 12 - yearlyNum);
+  const yearlySavings = formatTL(Math.max(0, monthlyNum * 12 - yearlyNum));
+
+  const renderSetupFeeCell = () => {
+    if (setupNum === 0) {
+      return <strong className="text-emerald-600">0 TL (Ücretsiz)</strong>;
+    }
+    if (setupDiscountPct >= 100) {
+      return (
+        <>
+          <span className="line-through text-neutral-400">{setupFeeStr}</span>{" "}
+          <strong className="text-emerald-600">0 TL (%100 Hediye)</strong>
+        </>
+      );
+    }
+    if (setupDiscountPct > 0) {
+      return (
+        <>
+          <span className="line-through text-neutral-400">{setupFeeStr}</span>{" "}
+          <strong className="text-emerald-700">
+            {finalSetupFeeStr} (%{setupDiscountPct} İndirim)
+          </strong>
+        </>
+      );
+    }
+    return <strong className="text-neutral-900">{setupFeeStr} (Tek Seferlik)</strong>;
+  };
 
   const escalationText =
     proposal.escalationClause ||
@@ -1357,13 +1397,9 @@ export default function ProposalPortalClient({
                     <td>
                       <strong>Giriş / Kurulum Bedeli</strong>
                     </td>
-                    <td style={{ textAlign: "center" }}>
-                      <span className="line-through text-neutral-400">{setupFeeStr}</span>{" "}
-                      <strong className="text-emerald-600">0 TL (%100 Hediye)</strong>
-                    </td>
+                    <td style={{ textAlign: "center" }}>{renderSetupFeeCell()}</td>
                     <td className="highlight-col" style={{ textAlign: "center" }}>
-                      <span className="line-through text-neutral-400">{setupFeeStr}</span>{" "}
-                      <strong className="text-emerald-600">0 TL (%100 Hediye)</strong>
+                      {renderSetupFeeCell()}
                     </td>
                   </tr>
                   <tr>
@@ -1409,9 +1445,30 @@ export default function ProposalPortalClient({
                 tutarlar olup, faturalandırma yurt dışı merkezli teknoloji şirketi üzerinden hizmet
                 satışı olarak gerçekleştirileceğinden yerel Katma Değer Vergisi (KDV) doğmamakta /
                 KDV dahil nihai bedel olarak yansıtılmaktadır (Ek KDV eklenmez). Yıllık peşin
-                ödemede 2 aylık lisans bedeli hediye edilerek 10 aylık ücret yansıtılır. Sistem
-                kurulum, veri aktarımı ve personel eğitimi {setupFeeStr} yerine %100 indirimle{" "}
-                <strong>0 TL (Ücretsiz)</strong> olarak sağlanmaktadır. {escalationText}
+                ödemede 2 aylık lisans bedeli hediye edilerek 10 aylık ücret yansıtılır.{" "}
+                {setupNum === 0 ? (
+                  <>
+                    Sistem kurulum, veri aktarımı ve personel eğitimi{" "}
+                    <strong>0 TL (Ücretsiz)</strong> olarak sağlanmaktadır.
+                  </>
+                ) : setupDiscountPct >= 100 ? (
+                  <>
+                    Sistem kurulum, veri aktarımı ve personel eğitimi {setupFeeStr} yerine %100
+                    indirimle <strong>0 TL (Ücretsiz)</strong> olarak sağlanmaktadır.
+                  </>
+                ) : setupDiscountPct > 0 ? (
+                  <>
+                    Sistem kurulum, veri aktarımı ve personel eğitimi {setupFeeStr} yerine %
+                    {setupDiscountPct} indirimle tek seferlik{" "}
+                    <strong>{finalSetupFeeStr}</strong> olarak uygulanmaktadır.
+                  </>
+                ) : (
+                  <>
+                    Sistem kurulum, veri aktarımı ve personel eğitimi için tek seferlik{" "}
+                    <strong>{setupFeeStr}</strong> giriş/kurulum bedeli uygulanmaktadır.
+                  </>
+                )}{" "}
+                {escalationText}
               </p>
             </div>
 
@@ -1741,14 +1798,34 @@ export default function ProposalPortalClient({
                 </div>
                 <div className="text-left sm:text-right">
                   <div className="text-xs text-neutral-500">Giriş / Kurulum Bedeli</div>
-                  <div>
-                    <span className="line-through text-neutral-400 text-xs">{setupFeeStr}</span>{" "}
-                    <strong className="text-emerald-700 text-sm">0 TL (%100 Hediye)</strong>
-                  </div>
+                  <div className="text-sm">{renderSetupFeeCell()}</div>
                 </div>
               </div>
             </div>
             <ul className="list-disc pl-5 space-y-1.5 text-[12.5px] text-neutral-700 leading-relaxed">
+              <li>
+                <strong>Kurulum & Giriş Bedeli:</strong>{" "}
+                {setupNum === 0 ? (
+                  <>İlk kurulum, sunucu yapılandırması ve ekip eğitimi <strong>0 TL (Ücretsiz)</strong> olarak dahildir.</>
+                ) : setupDiscountPct >= 100 ? (
+                  <>
+                    {setupFeeStr} tutarındaki ilk kurulum ve eğitim bedeli{" "}
+                    <strong>%100 indirimle 0 TL (Hediye)</strong> olarak tanımlanmıştır.
+                  </>
+                ) : setupDiscountPct > 0 ? (
+                  <>
+                    {setupFeeStr} tutarındaki ilk kurulum ve eğitim bedeli %{setupDiscountPct}{" "}
+                    indirimle tek seferlik <strong>{finalSetupFeeStr}</strong> olarak belirlenmiş
+                    olup kurulum başlangıcında ödenir.
+                  </>
+                ) : (
+                  <>
+                    İlk kurulum, sunucu yapılandırması ve personel eğitimi için tek seferlik{" "}
+                    <strong>{setupFeeStr}</strong> giriş/kurulum bedeli kurulum başlangıcında
+                    ödenir.
+                  </>
+                )}
+              </li>
               <li>
                 <strong>Kullanıcı Limiti:</strong> Sistem <strong>Sınırsız Kullanıcı Lisansı</strong>{" "}
                 kapsamında tahsis edilmekte olup, MÜŞTERİ dilediği sayıda personelini ek lisans

@@ -126,8 +126,24 @@ export async function POST(request: Request) {
       timeZone: "Europe/Istanbul",
     });
 
-    const monthlyPrice = parseFloat(proposal.monthlyPrice || 35000);
-    const yearlyPrice = parseFloat(proposal.yearlyPrice || 350000);
+    const monthlyPrice =
+      proposal.monthlyPrice !== undefined && !isNaN(Number(proposal.monthlyPrice))
+        ? Math.max(0, parseFloat(proposal.monthlyPrice))
+        : 35000;
+    const yearlyPrice =
+      proposal.yearlyPrice !== undefined && !isNaN(Number(proposal.yearlyPrice))
+        ? Math.max(0, parseFloat(proposal.yearlyPrice))
+        : 350000;
+    const setupFee =
+      proposal.setupFee !== undefined && !isNaN(Number(proposal.setupFee))
+        ? Math.max(0, parseFloat(proposal.setupFee))
+        : 100000;
+    const setupDiscount =
+      proposal.setupDiscount !== undefined && !isNaN(Number(proposal.setupDiscount))
+        ? Math.min(100, Math.max(0, parseFloat(proposal.setupDiscount)))
+        : 0;
+    const finalSetupFee = Math.round(setupFee * (1 - setupDiscount / 100));
+
     const selectedPrice = plan === "yearly" ? yearlyPrice : monthlyPrice;
     const selectedPriceFormatted =
       plan === "yearly"
@@ -141,6 +157,7 @@ export async function POST(request: Request) {
       proposal.clientCompany || "",
       plan,
       String(selectedPrice),
+      String(finalSetupFee),
       signerName.trim(),
       signedAt,
       ipAddress,
@@ -163,6 +180,9 @@ export async function POST(request: Request) {
         signedAtFormatted,
         selectedPlan: plan,
         selectedPrice,
+        setupFee,
+        setupDiscount,
+        finalSetupFee,
         selectedPriceFormatted,
         signerName: signerName.trim(),
         signerTitle: (signerTitle || proposal.clientTitle || `${proposal.clientCompany} Adına`).trim(),

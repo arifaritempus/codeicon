@@ -666,10 +666,18 @@ export default function AdminPage() {
       clientWebsite: proposalToSave.clientWebsite || "",
       clientAddress: proposalToSave.clientAddress || "",
       clientTaxInfo: proposalToSave.clientTaxInfo || "",
-      setupFee: parseFloat(proposalToSave.setupFee) || 100000,
-      setupDiscount: parseFloat(proposalToSave.setupDiscount) || 100,
-      monthlyPrice: parseFloat(proposalToSave.monthlyPrice) || 35000,
-      yearlyPrice: parseFloat(proposalToSave.yearlyPrice) || 350000,
+      setupFee: proposalToSave.setupFee !== "" && proposalToSave.setupFee !== undefined && !isNaN(Number(proposalToSave.setupFee))
+        ? Math.max(0, parseFloat(proposalToSave.setupFee))
+        : 100000,
+      setupDiscount: proposalToSave.setupDiscount !== "" && proposalToSave.setupDiscount !== undefined && !isNaN(Number(proposalToSave.setupDiscount))
+        ? Math.min(100, Math.max(0, parseFloat(proposalToSave.setupDiscount)))
+        : 0,
+      monthlyPrice: proposalToSave.monthlyPrice !== "" && proposalToSave.monthlyPrice !== undefined && !isNaN(Number(proposalToSave.monthlyPrice))
+        ? Math.max(0, parseFloat(proposalToSave.monthlyPrice))
+        : 35000,
+      yearlyPrice: proposalToSave.yearlyPrice !== "" && proposalToSave.yearlyPrice !== undefined && !isNaN(Number(proposalToSave.yearlyPrice))
+        ? Math.max(0, parseFloat(proposalToSave.yearlyPrice))
+        : 350000,
       escalationClause: proposalToSave.escalationClause || "Müteakip hizmet yıllarındaki lisans bedeli artış oranı, Türkiye İstatistik Kurumu (TÜİK) tarafından açıklanan bir önceki yılın TÜFE 12 aylık ortalamasını geçmeyecek şekilde belirlenir ve acenteye yenileme tarihinden en az 30 gün önce bildirilir.",
       status: proposalToSave.status || "published",
       updatedAt: new Date().toISOString(),
@@ -6996,7 +7004,7 @@ export default function AdminPage() {
                         clientPhone: "",
                         clientWebsite: "",
                         setupFee: 100000,
-                        setupDiscount: 100,
+                        setupDiscount: 0,
                         monthlyPrice: 35000,
                         yearlyPrice: 350000,
                         escalationClause: "Müteakip hizmet yıllarındaki lisans bedeli artış oranı, Türkiye İstatistik Kurumu (TÜİK) tarafından açıklanan bir önceki yılın TÜFE 12 aylık ortalamasını geçmeyecek şekilde belirlenir ve acenteye yenileme tarihinden en az 30 gün önce bildirilir.",
@@ -7197,11 +7205,39 @@ export default function AdminPage() {
 
                             {/* Details Chips */}
                             <div className="pt-3 border-t border-[#EAE6E1] flex flex-wrap items-center gap-3 text-xs text-[#605F5F]">
-                              <span>💰 Aylık: <strong className="text-neutral-900">{parseFloat(prop.monthlyPrice || 35000).toLocaleString("tr-TR")} TL</strong></span>
+                              <span>💰 Aylık: <strong className="text-neutral-900">{parseFloat(prop.monthlyPrice ?? 35000).toLocaleString("tr-TR")} TL</strong></span>
                               <span>•</span>
-                              <span>📅 Yıllık: <strong className="text-[#FF4D2D]">{parseFloat(prop.yearlyPrice || 350000).toLocaleString("tr-TR")} TL</strong></span>
+                              <span>📅 Yıllık: <strong className="text-[#FF4D2D]">{parseFloat(prop.yearlyPrice ?? 350000).toLocaleString("tr-TR")} TL</strong></span>
                               <span>•</span>
-                              <span>🎁 Giriş Bedeli: <span className="line-through text-neutral-400">100.000 TL</span> <strong className="text-emerald-600">0 TL (Hediye)</strong></span>
+                              {(() => {
+                                const sFee = prop.setupFee !== undefined && !isNaN(Number(prop.setupFee)) ? parseFloat(prop.setupFee) : 100000;
+                                const sDisc = prop.setupDiscount !== undefined && !isNaN(Number(prop.setupDiscount)) ? parseFloat(prop.setupDiscount) : 0;
+                                const netSetup = Math.round(sFee * (1 - sDisc / 100));
+                                if (sFee === 0) {
+                                  return <span>🎁 Giriş Bedeli: <strong className="text-emerald-600">0 TL (Ücretsiz)</strong></span>;
+                                }
+                                if (sDisc >= 100) {
+                                  return (
+                                    <span>
+                                      🎁 Giriş Bedeli: <span className="line-through text-neutral-400">{sFee.toLocaleString("tr-TR")} TL</span>{" "}
+                                      <strong className="text-emerald-600">0 TL (%100 Hediye)</strong>
+                                    </span>
+                                  );
+                                }
+                                if (sDisc > 0) {
+                                  return (
+                                    <span>
+                                      🎁 Giriş Bedeli: <span className="line-through text-neutral-400">{sFee.toLocaleString("tr-TR")} TL</span>{" "}
+                                      <strong className="text-emerald-700">{netSetup.toLocaleString("tr-TR")} TL (%{sDisc} İndirim)</strong>
+                                    </span>
+                                  );
+                                }
+                                return (
+                                  <span>
+                                    🏗️ Giriş Bedeli: <strong className="text-neutral-900">{sFee.toLocaleString("tr-TR")} TL</strong>
+                                  </span>
+                                );
+                              })()}
                               <span>•</span>
                               <span>🔗 URL: <code className="text-[11px] bg-white px-2 py-0.5 rounded border border-[#DDD7D0]">/teklif/{prop.slug}</code></span>
                               <span>•</span>
@@ -8081,12 +8117,13 @@ export default function AdminPage() {
                   <span>💳</span> Fiyatlandırma & Yatırım Ayarları (TL)
                 </h4>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-[11px] font-bold text-neutral-600 mb-1">Aylık Lisans Bedeli (TL)</label>
                     <input
                       type="number"
-                      value={editingProposal.monthlyPrice || 35000}
+                      min={0}
+                      value={editingProposal.monthlyPrice ?? 35000}
                       onChange={(e) => setEditingProposal({ ...editingProposal, monthlyPrice: e.target.value })}
                       className="w-full px-3 py-2 rounded-xl border border-[#DDD7D0] bg-white font-bold text-neutral-900 focus:outline-none focus:border-black"
                     />
@@ -8096,7 +8133,8 @@ export default function AdminPage() {
                     <label className="block text-[11px] font-bold text-neutral-600 mb-1">Yıllık Lisans Bedeli (TL)</label>
                     <input
                       type="number"
-                      value={editingProposal.yearlyPrice || 350000}
+                      min={0}
+                      value={editingProposal.yearlyPrice ?? 350000}
                       onChange={(e) => setEditingProposal({ ...editingProposal, yearlyPrice: e.target.value })}
                       className="w-full px-3 py-2 rounded-xl border border-[#DDD7D0] bg-white font-bold text-[#FF4D2D] focus:outline-none focus:border-black"
                     />
@@ -8106,13 +8144,74 @@ export default function AdminPage() {
                     <label className="block text-[11px] font-bold text-neutral-600 mb-1">Giriş / Kurulum Bedeli (TL)</label>
                     <input
                       type="number"
-                      value={editingProposal.setupFee || 100000}
+                      min={0}
+                      value={editingProposal.setupFee ?? 100000}
                       onChange={(e) => setEditingProposal({ ...editingProposal, setupFee: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-[#DDD7D0] bg-white text-neutral-500 focus:outline-none focus:border-black"
+                      className="w-full px-3 py-2 rounded-xl border border-[#DDD7D0] bg-white font-bold text-neutral-900 focus:outline-none focus:border-black"
                     />
-                    <span className="text-[10px] text-emerald-600 font-bold block mt-1">%100 İndirim ile 0 TL uygulanır</span>
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-bold text-neutral-600 mb-1">Kurulum İndirim Oranı (%)</label>
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="number"
+                        min={0}
+                        max={100}
+                        value={editingProposal.setupDiscount ?? 0}
+                        onChange={(e) => setEditingProposal({ ...editingProposal, setupDiscount: e.target.value })}
+                        className="w-24 px-3 py-2 rounded-xl border border-[#DDD7D0] bg-white font-bold text-neutral-900 focus:outline-none focus:border-black"
+                      />
+                      <div className="flex items-center gap-1 flex-wrap">
+                        {[0, 25, 50, 100].map((pct) => (
+                          <button
+                            key={pct}
+                            type="button"
+                            onClick={() => setEditingProposal({ ...editingProposal, setupDiscount: pct })}
+                            className={`px-2 py-1 rounded-lg text-[10px] font-bold border transition cursor-pointer ${
+                              Number(editingProposal.setupDiscount ?? 0) === pct
+                                ? "bg-[#1A1A1A] text-white border-[#1A1A1A]"
+                                : "bg-white text-neutral-600 border-[#DDD7D0] hover:bg-neutral-100"
+                            }`}
+                          >
+                            %{pct}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 </div>
+
+                {/* Live Setup Fee Summary Preview */}
+                {(() => {
+                  const sFee = editingProposal.setupFee !== "" && editingProposal.setupFee !== undefined && !isNaN(Number(editingProposal.setupFee))
+                    ? Math.max(0, parseFloat(editingProposal.setupFee))
+                    : 0;
+                  const sDisc = editingProposal.setupDiscount !== "" && editingProposal.setupDiscount !== undefined && !isNaN(Number(editingProposal.setupDiscount))
+                    ? Math.min(100, Math.max(0, parseFloat(editingProposal.setupDiscount)))
+                    : 0;
+                  const netSetup = Math.round(sFee * (1 - sDisc / 100));
+                  return (
+                    <div className="px-3.5 py-2 rounded-xl bg-white border border-[#EAE6E1] flex items-center justify-between text-[11px]">
+                      <span className="text-neutral-600 font-semibold">Teklif ve Sözleşmede Görünecek Kurulum Bedeli:</span>
+                      {sFee === 0 ? (
+                        <strong className="text-emerald-600">0 TL (Ücretsiz)</strong>
+                      ) : sDisc >= 100 ? (
+                        <span>
+                          <span className="line-through text-neutral-400 mr-1.5">{sFee.toLocaleString("tr-TR")} TL</span>
+                          <strong className="text-emerald-600">0 TL (%100 Hediye)</strong>
+                        </span>
+                      ) : sDisc > 0 ? (
+                        <span>
+                          <span className="line-through text-neutral-400 mr-1.5">{sFee.toLocaleString("tr-TR")} TL</span>
+                          <strong className="text-emerald-700">{netSetup.toLocaleString("tr-TR")} TL (%{sDisc} İndirim)</strong>
+                        </span>
+                      ) : (
+                        <strong className="text-neutral-900">{sFee.toLocaleString("tr-TR")} TL (Tek Seferlik Net)</strong>
+                      )}
+                    </div>
+                  );
+                })()}
               </div>
 
               {/* Escalation Clause */}
