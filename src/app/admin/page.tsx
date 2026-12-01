@@ -664,6 +664,8 @@ export default function AdminPage() {
       clientEmail: proposalToSave.clientEmail || "",
       clientPhone: proposalToSave.clientPhone || "",
       clientWebsite: proposalToSave.clientWebsite || "",
+      clientAddress: proposalToSave.clientAddress || "",
+      clientTaxInfo: proposalToSave.clientTaxInfo || "",
       setupFee: parseFloat(proposalToSave.setupFee) || 100000,
       setupDiscount: parseFloat(proposalToSave.setupDiscount) || 100,
       monthlyPrice: parseFloat(proposalToSave.monthlyPrice) || 35000,
@@ -705,6 +707,30 @@ export default function AdminPage() {
       }
     } catch (e) {
       console.error("Save proposal error:", e);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleResetProposalSignature = async (prop: any) => {
+    if (!confirm(`"${prop.clientCompany}" sözleşmesinin elektronik imzasını sıfırlayıp tekrar imzaya açmak istediğinize emin misiniz?`)) {
+      return;
+    }
+    try {
+      setSaving(true);
+      const res = await fetch(`/api/proposals/sign?id=${encodeURIComponent(prop.id)}&slug=${encodeURIComponent(prop.slug)}`, {
+        method: "DELETE",
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        await reloadContent();
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 3000);
+      } else {
+        alert(data.error || "İmza sıfırlanamadı.");
+      }
+    } catch (e) {
+      console.error("Reset signature error:", e);
     } finally {
       setSaving(false);
     }
@@ -6999,23 +7025,41 @@ export default function AdminPage() {
                       {content.proposals.map((prop: any) => {
                         const isDeleting = deleteConfirmProposalId === prop.id;
                         const isCopied = copiedProposalSlug === prop.slug;
+                        const isSigned = prop.status === "signed" && !!prop.signature;
 
                         return (
                           <div
                             key={prop.id || prop.slug}
-                            className="p-5 rounded-2xl border border-[#DDD7D0] bg-[#FAF9F6] hover:bg-white hover:border-[#FF4D2D]/30 transition-all shadow-2xs space-y-4"
+                            className={`p-5 rounded-2xl border transition-all shadow-2xs space-y-4 ${
+                              isSigned
+                                ? "border-emerald-300 bg-emerald-50/30 hover:bg-white"
+                                : "border-[#DDD7D0] bg-[#FAF9F6] hover:bg-white hover:border-[#FF4D2D]/30"
+                            }`}
                           >
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                               <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl bg-white border border-[#DDD7D0] flex items-center justify-center font-bold text-neutral-900 shadow-2xs text-sm">
-                                  🏢
+                                <div className={`w-10 h-10 rounded-xl border flex items-center justify-center font-bold shadow-2xs text-sm ${
+                                  isSigned
+                                    ? "bg-emerald-600 text-white border-emerald-600"
+                                    : "bg-white text-neutral-900 border-[#DDD7D0]"
+                                }`}>
+                                  {isSigned ? "✓" : "🏢"}
                                 </div>
                                 <div>
-                                  <div className="flex items-center gap-2">
+                                  <div className="flex items-center gap-2 flex-wrap">
                                     <h3 className="text-base font-extrabold text-[#1A1A1A]">{prop.clientCompany}</h3>
                                     <span className="text-[11px] px-2 py-0.5 rounded-full bg-white border border-[#DDD7D0] font-bold text-[#FF4D2D]">
                                       {prop.proposalNo}
                                     </span>
+                                    {isSigned ? (
+                                      <span className="text-[10.5px] px-2.5 py-0.5 rounded-full bg-emerald-100 border border-emerald-300 font-extrabold text-emerald-800">
+                                        ✅ SÖZLEŞME İMZALANDI
+                                      </span>
+                                    ) : (
+                                      <span className="text-[10.5px] px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 font-bold text-amber-700">
+                                        ⏳ Online İmza Bekliyor
+                                      </span>
+                                    )}
                                   </div>
                                   <p className="text-xs text-[#605F5F] mt-0.5">
                                     Yetkili: <strong className="text-neutral-800">{prop.clientContact || "Belirtilmedi"}</strong> {prop.clientTitle ? `(${prop.clientTitle})` : ""} • {prop.clientEmail || ""}
@@ -7023,7 +7067,7 @@ export default function AdminPage() {
                                 </div>
                               </div>
 
-                              <div className="flex items-center gap-2">
+                              <div className="flex items-center gap-2 flex-wrap">
                                 {/* Copy Link */}
                                 <button
                                   type="button"
@@ -7044,7 +7088,7 @@ export default function AdminPage() {
                                   <span>{isCopied ? "Link Kopyalandı!" : "Linki Kopyala"}</span>
                                 </button>
 
-                                {/* Open in New Tab */}
+                                {/* Open Proposal in New Tab */}
                                 <Link
                                   href={`/teklif/${prop.slug}`}
                                   target="_blank"
@@ -7052,7 +7096,22 @@ export default function AdminPage() {
                                   title="Canlı Teklifi Aç / PDF İndir"
                                 >
                                   <ExternalLink className="w-3.5 h-3.5 text-[#FF4D2D]" />
-                                  <span>Önizle / PDF</span>
+                                  <span>Teklif</span>
+                                </Link>
+
+                                {/* Open Contract Directly */}
+                                <Link
+                                  href={`/teklif/${prop.slug}?tab=sozlesme`}
+                                  target="_blank"
+                                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition ${
+                                    isSigned
+                                      ? "bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700"
+                                      : "bg-white text-neutral-700 border-[#DDD7D0] hover:bg-neutral-50"
+                                  }`}
+                                  title="Resmi Sözleşme & Online İmza Ekranını Aç"
+                                >
+                                  <span>⚖️</span>
+                                  <span>{isSigned ? "İmzalı Sözleşme" : "Sözleşme"}</span>
                                 </Link>
 
                                 {/* Edit Button */}
@@ -7096,6 +7155,45 @@ export default function AdminPage() {
                                 )}
                               </div>
                             </div>
+
+                            {/* Signed Audit Trail Preview Box */}
+                            {isSigned && prop.signature && (
+                              <div className="p-3.5 rounded-xl bg-white border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                                <div className="flex items-center gap-3">
+                                  {prop.signature.signatureUrl && (
+                                    <div className="bg-[#FAF9F6] border border-[#EAE6E1] rounded-lg px-2.5 py-1.5 shrink-0">
+                                      <img
+                                        src={prop.signature.signatureUrl}
+                                        alt="Müşteri İmzası"
+                                        className="h-9 max-w-[120px] object-contain"
+                                      />
+                                    </div>
+                                  )}
+                                  <div className="space-y-0.5">
+                                    <div className="font-bold text-emerald-900">
+                                      İmzalayan: {prop.signature.signerName} ({prop.signature.signerTitle})
+                                    </div>
+                                    <div className="text-[11px] text-neutral-600 flex flex-wrap gap-x-2 gap-y-0.5">
+                                      <span>Plan: <strong className="text-[#FF4D2D]">{prop.signature.selectedPriceFormatted}</strong></span>
+                                      <span>•</span>
+                                      <span>Tarih: <strong>{prop.signature.signedAtFormatted}</strong></span>
+                                      <span>•</span>
+                                      <span>IP: <code className="font-mono">{prop.signature.ipAddress}</code></span>
+                                      <span>•</span>
+                                      <span>Hash: <code className="font-mono text-emerald-700">#{prop.signature.verificationHash}</code></span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => handleResetProposalSignature(prop)}
+                                  className="px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 text-[11px] font-bold transition shrink-0 cursor-pointer"
+                                  title="Test sonrası imzayı temizleyip tekrar imzaya aç"
+                                >
+                                  🔓 İmzayı Sıfırla
+                                </button>
+                              </div>
+                            )}
 
                             {/* Details Chips */}
                             <div className="pt-3 border-t border-[#EAE6E1] flex flex-wrap items-center gap-3 text-xs text-[#605F5F]">
@@ -7943,6 +8041,35 @@ export default function AdminPage() {
                     value={editingProposal.clientWebsite || ""}
                     onChange={(e) => setEditingProposal({ ...editingProposal, clientWebsite: e.target.value })}
                     placeholder="https://www.beltevents.com"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#DDD7D0] focus:outline-none focus:border-black bg-white"
+                  />
+                </div>
+              </div>
+
+              {/* Row 4.5: Official Address & Tax Info (for Contract) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold text-[#1A1A1A] mb-1.5">
+                    Resmi Tebligat Adresi (Sözleşme İçin)
+                  </label>
+                  <input
+                    type="text"
+                    value={editingProposal.clientAddress || ""}
+                    onChange={(e) => setEditingProposal({ ...editingProposal, clientAddress: e.target.value })}
+                    placeholder="Örn: Nispetiye Mah. Aytar Cad. No:12 Beşiktaş / İstanbul"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#DDD7D0] focus:outline-none focus:border-black bg-white"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-[#1A1A1A] mb-1.5">
+                    Vergi Dairesi & VKN (Opsiyonel)
+                  </label>
+                  <input
+                    type="text"
+                    value={editingProposal.clientTaxInfo || ""}
+                    onChange={(e) => setEditingProposal({ ...editingProposal, clientTaxInfo: e.target.value })}
+                    placeholder="Örn: Beşiktaş VD / 1234567890"
                     className="w-full px-3.5 py-2.5 rounded-xl border border-[#DDD7D0] focus:outline-none focus:border-black bg-white"
                   />
                 </div>
