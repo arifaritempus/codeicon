@@ -31,12 +31,12 @@ export async function POST(request: Request) {
     }
 
     const systemLabels: Record<string, string> = {
-      mice: "MICE Agency OS (Acente & Kur)",
-      kongre: "KONGRE Cloud (Multi-Tenant SaaS)",
-      arch: "ARCH OS (Mimarlık & Şantiye)",
-      bordro: "BORDRO CY (KKTC Bordro ERP)",
-      hepp: "hepp (Akıllı Randevu)",
-      all: "Tüm Ekosistem & Danışmanlık",
+      mice: "MICEOS (MICE & Seyahat Acenteleri)",
+      kongre: "CONGROS (Kongre & Etkinlik)",
+      arch: "ARCHOS (Mimarlık Ofisleri)",
+      bordro: "BORDRO CY (KKTC Bordro & İK)",
+      hepp: "hepp (Online Randevu)",
+      all: "Genel / Birden Fazla Ürün",
     };
     const selectedSystemText = system ? systemLabels[system] || system : "Genel Başvuru";
     const enrichedMessage = `[İlgilenilen Sistem: ${selectedSystemText}]\n\n${message.trim()}`;

@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import CiCursorLogo from "@/components/brand/CiCursorLogo";
+import { MAIN_PRODUCTS, OTHER_PRODUCTS, REGIONS, SITE_NAV } from "@/lib/products";
+import { ProductMark } from "@/components/brand/ProductMarks";
 
 export default function Footer({ content }: { content?: any }) {
   const [emailInput, setEmailInput] = useState("");
@@ -22,7 +23,7 @@ export default function Footer({ content }: { content?: any }) {
   const newsletterTitle =
     content?.footer?.newsletterTitle ||
     content?.contact?.newsletterTitle ||
-    "MICE & Acente Bültenine Kaydolun";
+    "Bültene kaydolun";
 
   const newsletterButtonText =
     content?.buttons?.newsletterSubmitText ||
@@ -41,48 +42,6 @@ export default function Footer({ content }: { content?: any }) {
     }
   };
 
-  const col1Title = content?.footer?.col1Title || "Sayfalar";
-  const defaultNavLinks = [
-    { label: "Ana Sayfa", href: "/" },
-    { label: "Hakkımızda", href: "/#process" },
-    { label: "Özellikler", href: "/#features" },
-    { label: "Fiyatlandırma", href: "/#pricing" },
-    { label: "Blog", href: "/blog" },
-  ];
-
-  let rawCol1Links =
-    Array.isArray(content?.footer?.col1Links) && content.footer.col1Links.length > 0
-      ? content.footer.col1Links
-      : Array.isArray(content?.navigation?.footerLinks) && content.navigation.footerLinks.length > 0
-      ? content.navigation.footerLinks
-      : defaultNavLinks;
-
-  if (
-    content?.blog?.enabled !== false &&
-    !rawCol1Links.some(
-      (l: any) =>
-        l.href === "/blog" ||
-        l.href === "#blog" ||
-        l.label?.trim().toLowerCase() === "blog"
-    )
-  ) {
-    rawCol1Links = [...rawCol1Links, { label: "Blog", href: "/blog" }];
-  }
-
-  const col1Links = rawCol1Links.map((l: any) => ({
-    ...l,
-    href: l.href && l.href.startsWith("#") ? `/${l.href}` : l.href,
-  }));
-
-  const col2Title = content?.footer?.col2Title;
-  const col2Links =
-    Array.isArray(content?.footer?.col2Links) && content.footer.col2Links.length > 0
-      ? content.footer.col2Links.map((l: any) => ({
-          ...l,
-          href: l.href && l.href.startsWith("#") ? `/${l.href}` : l.href,
-        }))
-      : null;
-
   const socials = content?.footer?.socials || {
     twitter: "https://x.com",
     instagram: "https://instagram.com",
@@ -91,12 +50,6 @@ export default function Footer({ content }: { content?: any }) {
 
   const legalLinks = Array.isArray(content?.footer?.legalLinks) ? content.footer.legalLinks : [];
 
-
-  const description =
-    content?.footer?.description ||
-    "Karmaşık operasyonlar için sakin işletim sistemleri.";
-  const phone = content?.footer?.phone || content?.brand?.contactPhone;
-  const location = content?.footer?.location;
 
   const socialItems = [
     {
@@ -115,30 +68,34 @@ export default function Footer({ content }: { content?: any }) {
     (s) => s.href && !["https://x.com", "https://linkedin.com", "https://instagram.com"].includes(s.href.replace(/\/$/, ""))
   );
 
+  const phone = content?.footer?.phone || content?.brand?.contactPhone;
+
   const linkCls = "text-[14px] text-white/70 hover:text-[#F4F3EF] transition-colors";
+  const products = [...MAIN_PRODUCTS, ...OTHER_PRODUCTS];
 
   return (
-    <footer className="bg-[#0F1115] text-[#F4F3EF] relative overflow-hidden">
-      <div className="absolute inset-0 ci-grid-bg--dark opacity-50 pointer-events-none" />
-      <div className="grovia-container relative pt-16 sm:pt-20 pb-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b border-white/10">
+    <footer className="bg-[#0F1115] text-[#F4F3EF]">
+      <div className="grovia-container pt-16 sm:pt-20 pb-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-white/10">
           <div className="md:col-span-5">
             <Link href="/" aria-label="CODEICON ana sayfa" className="inline-block text-[19px]">
               <CiCursorLogo tone="paper" markClassName="h-6 w-auto" />
             </Link>
-            <p className="mt-5 text-[14.5px] text-white/60 leading-relaxed max-w-sm">{description}</p>
+            <p className="mt-5 text-[15px] text-white/60 leading-relaxed max-w-sm">
+              Karmaşık operasyonlar için <span className="ci-accent text-white/85">sakin</span> işletim sistemleri.
+            </p>
 
-            <div className="mt-8">
-              <div className="ci-mono text-[11.5px] uppercase text-white/50 mb-3">{newsletterTitle}</div>
+            <div className="mt-10">
+              <div className="ci-eyebrow ci-eyebrow--dark mb-3">{newsletterTitle}</div>
               {subscribed ? (
                 <div className="inline-flex items-center gap-2 text-sm text-[#C8F031]" role="status">
-                  <span className="ci-live-dot" />
+                  <span className="w-2 h-2 rounded-full bg-[#C8F031]" />
                   {newsletterSuccess}
                 </div>
               ) : (
                 <form
                   onSubmit={handleSubscribe}
-                  className="flex items-center gap-1.5 max-w-sm rounded-xl border border-white/15 p-1.5 focus-within:border-[#C8F031] transition-colors"
+                  className="flex items-center gap-3 max-w-sm border-b border-white/25 focus-within:border-white transition-colors"
                 >
                   <input
                     type="email"
@@ -147,9 +104,9 @@ export default function Footer({ content }: { content?: any }) {
                     placeholder="ad@sirket.com"
                     value={emailInput}
                     onChange={(e) => setEmailInput(e.target.value)}
-                    className="bg-transparent px-3 py-2 text-sm text-[#F4F3EF] placeholder:text-white/30 focus:outline-none flex-1 min-w-0"
+                    className="bg-transparent py-3 text-[15px] text-[#F4F3EF] placeholder:text-white/30 focus:outline-none flex-1 min-w-0"
                   />
-                  <button type="submit" className="ci-btn ci-btn--accent ci-btn--sm shrink-0">
+                  <button type="submit" className="text-sm font-semibold text-[#F4F3EF] hover:text-[#C8F031] transition-colors shrink-0">
                     {newsletterButtonText}
                   </button>
                 </form>
@@ -157,41 +114,46 @@ export default function Footer({ content }: { content?: any }) {
             </div>
           </div>
 
-          <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
+          <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-10">
             <div>
-              <div className="ci-mono text-[11.5px] uppercase text-white/45 mb-4">{col1Title}</div>
+              <div className="ci-eyebrow ci-eyebrow--dark mb-4">Ürünler</div>
               <ul className="space-y-2.5">
-                {col1Links.map((link: any, idx: number) => (
-                  <li key={idx}>
-                    <Link href={link.href || "/"} className={linkCls}>
-                      {link.label}
-                    </Link>
+                {products.map((p) => (
+                  <li key={p.key}>
+                    <a
+                      href={p.external ? p.href : `/#${p.anchor}`}
+                      target={p.external ? "_blank" : undefined}
+                      rel={p.external ? "noopener noreferrer" : undefined}
+                      className={`${linkCls} inline-flex items-center gap-2.5`}
+                    >
+                      <ProductMark productKey={p.key} className="h-4 w-4" color="#F4F3EF" />
+                      {p.name}
+                    </a>
                   </li>
                 ))}
               </ul>
             </div>
 
             <div>
-              <div className="ci-mono text-[11.5px] uppercase text-white/45 mb-4">{col2Title || "Ekosistem"}</div>
+              <div className="ci-eyebrow ci-eyebrow--dark mb-4">Şirket</div>
               <ul className="space-y-2.5">
-                {(col2Links || [
-                  { label: "MICE Agency OS", href: "/#mice-os" },
-                  { label: "KONGRE Cloud", href: "/#kongre-os" },
-                  { label: "ARCH OS", href: "/#arch-os" },
-                  { label: "BORDRO CY", href: "/#bordro-cy" },
-                  { label: "hepp", href: "/#hepp-app" },
-                ]).map((link: any, idx: number) => (
-                  <li key={idx}>
-                    <Link href={link.href || "/"} className={linkCls}>
-                      {link.label}
+                {SITE_NAV.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className={linkCls}>
+                      {l.label}
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link href="/#contact" className={linkCls}>
+                    İletişim
+                  </Link>
+                </li>
               </ul>
             </div>
 
             <div className="col-span-2 sm:col-span-1">
-              <div className="ci-mono text-[11.5px] uppercase text-white/45 mb-4">İletişim</div>
+              <div className="ci-eyebrow ci-eyebrow--dark mb-4">İletişim</div>
               <ul className="space-y-2.5">
                 <li>
                   <a href={`mailto:${email}`} className={linkCls}>
@@ -205,46 +167,27 @@ export default function Footer({ content }: { content?: any }) {
                     </a>
                   </li>
                 )}
-                {location && <li className="text-[14px] text-white/50">{location}</li>}
-                <li className="pt-1">
-                  <a href="/#contact" className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#C8F031] hover:underline underline-offset-4">
-                    Talep gönder <ArrowRight className="w-3.5 h-3.5" />
-                  </a>
-                </li>
+                {REGIONS.map((r) => (
+                  <li key={r} className="text-[14px] text-white/50">
+                    {r}
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col-reverse md:flex-row md:items-center justify-between gap-5 text-[12.5px] text-white/45">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <span>{copyright}</span>
+        <div className="pt-6 flex flex-col md:flex-row md:items-center justify-between gap-4 text-[13px] text-white/45">
+          <span>{copyright}</span>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {legalLinks.map((link: any, idx: number) => (
               <a key={idx} href={link.href || "#"} className="hover:text-white transition-colors">
                 {link.label}
               </a>
             ))}
-          </div>
-
-          <div className="flex items-center gap-4">
-            {content?.footer?.showSystemStatus !== false && (
-              <span className="inline-flex items-center gap-2 ci-mono text-[11.5px] text-white/60">
-                <span className="ci-live-dot" />
-                {content?.footer?.systemStatus || "Tüm Sistemler Operasyonel"}
-              </span>
-            )}
             {socialItems.map((s) => (
-              <a
-                key={s.key}
-                href={s.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={s.label}
-                className="w-8 h-8 rounded-lg border border-white/15 inline-flex items-center justify-center text-white/70 hover:text-[#0F1115] hover:bg-[#F4F3EF] transition-colors"
-              >
-                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current">
-                  <path d={s.path} />
-                </svg>
+              <a key={s.key} href={s.href} target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
+                {s.label}
               </a>
             ))}
           </div>

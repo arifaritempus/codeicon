@@ -96,7 +96,7 @@ export default function PostViewClient({
           return (
             <code
               key={i}
-              className="px-1.5 py-0.5 rounded bg-[#E2E0D9] text-xs font-mono text-[#0F1115]"
+              className="px-1.5 py-0.5 rounded bg-[#E2E0D9] text-xs text-[#0F1115]"
             >
               {part.slice(1, -1)}
             </code>
@@ -224,7 +224,7 @@ export default function PostViewClient({
                 {post.category || "MICE & Kongre"}
               </span>
               {post.readingTime && (
-                <span className="inline-flex items-center gap-1.5 text-xs text-[#7C808A] font-mono">
+                <span className="inline-flex items-center gap-1.5 text-xs text-[#7C808A]">
                   <Clock className="w-3.5 h-3.5" />
                   <span>{post.readingTime}</span>
                 </span>

@@ -1,7 +1,6 @@
 import Navbar from "@/components/grovia/Navbar";
 import Hero from "@/components/grovia/Hero";
 import ProcessSteps from "@/components/grovia/ProcessSteps";
-import FeatureTabs from "@/components/grovia/FeatureTabs";
 import Integrations from "@/components/grovia/Integrations";
 import Pricing from "@/components/grovia/Pricing";
 import CaseStudies from "@/components/grovia/CaseStudies";
@@ -126,7 +125,7 @@ export default async function Home() {
             }
             .custom-hero-accent { font-family: var(--font-serif-accent) !important; font-style: italic !important; font-weight: 400 !important; }
             .custom-hero-sub, .custom-section-sub { font-family: var(--font-sans) !important; color: var(--brand-ink-soft); line-height: 1.55 !important; }
-            .custom-eyebrow { font-family: var(--font-mono) !important; text-transform: uppercase; letter-spacing: 0.02em; font-size: 0.75rem; color: var(--brand-ink-soft); }
+            .custom-eyebrow { font-family: var(--font-sans) !important; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; font-size: 0.75rem; color: var(--brand-ink-soft); }
           `,
         }}
       />
@@ -149,7 +148,6 @@ export default async function Home() {
           />
         )}
         {visibility.process && <ProcessSteps content={content?.process} />}
-        {visibility.features && <FeatureTabs content={content?.features} />}
         {visibility.integrations && <Integrations content={content?.integrations} />}
         {visibility.pricing && <Pricing content={content?.pricing} />}
         {visibility.caseStudies && (

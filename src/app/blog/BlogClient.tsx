@@ -224,7 +224,7 @@ export default function BlogClient({
                     </span>
                   </div>
                   {post.readingTime && (
-                    <div className="absolute bottom-3 right-3 px-2 py-0.5 rounded-md bg-[#0F1115]/75 backdrop-blur-sm text-white text-[10px] font-mono">
+                    <div className="absolute bottom-3 right-3 px-2 py-0.5 rounded-md bg-[#0F1115]/75 backdrop-blur-sm text-white text-[10px]">
                       {post.readingTime}
                     </div>
                   )}

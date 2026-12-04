@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Fraunces, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -15,11 +15,6 @@ const fraunces = Fraunces({
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.codeicon.co"),
@@ -100,12 +95,6 @@ export const metadata: Metadata = {
     icon: [{ url: "/brand/ci-cursor-mark.svg", type: "image/svg+xml" }, { url: "/favicon.ico" }],
     apple: "/brand/codeicon-ci-cursor-vertical-dark@2x.png",
   },
-  other: {
-    "geo.region": "TR-34",
-    "geo.placename": "Istanbul",
-    "geo.position": "41.0082;28.9784",
-    "ICBM": "41.0082, 28.9784",
-  },
 };
 
 const structuredData = {
@@ -119,18 +108,17 @@ const structuredData = {
       logo: "https://www.codeicon.co/brand/codeicon-ci-cursor-vertical-dark@2x.png",
       description:
         "MICE acente sistemi, ARCH OS mimarlık & şantiye yönetimi, KKTC Bordro ERP ve mobil randevu teknolojileri üreten kurumsal yazılım şirketi.",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "İstanbul",
-        addressRegion: "Marmara",
-        addressCountry: "TR",
-      },
+      areaServed: [
+        { "@type": "Country", name: "Türkiye" },
+        { "@type": "Country", name: "Kuzey Kıbrıs Türk Cumhuriyeti" },
+        { "@type": "Country", name: "Birleşik Arap Emirlikleri" },
+      ],
       contactPoint: {
         "@type": "ContactPoint",
         email: "hello@codeicon.co",
         telephone: "+90-533-889-99-44",
         contactType: "customer support",
-        areaServed: ["TR", "CY", "GLOBAL"],
+        areaServed: ["TR", "CY", "AE"],
         availableLanguage: ["Turkish", "English"],
       },
     },
@@ -152,7 +140,7 @@ const structuredData = {
     {
       "@type": "SoftwareApplication",
       "@id": "https://www.codeicon.co/#mice-os",
-      name: "CODEICON MICE Agency OS",
+      name: "MICEOS",
       applicationCategory: "BusinessApplication",
       operatingSystem: "Cloud / Web",
       description:
@@ -175,7 +163,8 @@ const structuredData = {
     {
       "@type": "SoftwareApplication",
       "@id": "https://www.codeicon.co/#kongre-os",
-      name: "KONGRE Cloud SaaS",
+      name: "CONGROS",
+      url: "https://congros.codeicon.co",
       applicationCategory: "BusinessApplication",
       operatingSystem: "Cloud / Web",
       description:
@@ -198,7 +187,7 @@ const structuredData = {
     {
       "@type": "SoftwareApplication",
       "@id": "https://www.codeicon.co/#arch-os",
-      name: "ARCH OS (Architectural Office OS)",
+      name: "ARCHOS",
       applicationCategory: "BusinessApplication",
       operatingSystem: "Cloud / Web",
       description:
@@ -285,7 +274,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="tr" className={`${jakarta.variable} ${fraunces.variable} ${jetbrains.variable}`}>
+    <html lang="tr" className={`${jakarta.variable} ${fraunces.variable}`}>
       <head>
         <script
           type="application/ld+json"
