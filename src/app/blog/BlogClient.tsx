@@ -70,36 +70,36 @@ export default function BlogClient({
       <div className="grovia-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Hero */}
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#E6E1DC] shadow-2xs">
-            <Sparkles className="w-3.5 h-3.5 text-[#594C00]" />
-            <span className="text-[11px] font-bold text-[#594C00] uppercase tracking-wider">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#E2E0D9] shadow-2xs">
+            <Sparkles className="w-3.5 h-3.5 text-[#0F1115]" />
+            <span className="text-[11px] font-bold text-[#0F1115] uppercase tracking-wider">
               {eyebrow}
             </span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#1A1A1A] leading-[1.08]">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#0F1115] leading-[1.08]">
             {title}
           </h1>
 
-          <p className="text-base sm:text-lg text-[#7A7570] leading-relaxed max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-[#4B4F58] leading-relaxed max-w-2xl mx-auto">
             {subtitle}
           </p>
 
           {/* Search Bar */}
           <div className="pt-4 max-w-md mx-auto">
             <div className="relative">
-              <Search className="w-4 h-4 text-[#8C8C8C] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-[#7C808A] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Makale, konu veya etiket ara..."
-                className="w-full pl-11 pr-4 py-3 rounded-full bg-white border border-[#DDD7D0] text-xs sm:text-sm text-[#1A1A1A] placeholder:text-[#8C8C8C] focus:outline-none focus:border-[#1A1A1A] shadow-xs transition"
+                className="w-full pl-11 pr-4 py-3 rounded-full bg-white border border-[#D6D4CC] text-xs sm:text-sm text-[#0F1115] placeholder:text-[#7C808A] focus:outline-none focus:border-[#0F1115] shadow-xs transition"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-[#8C8C8C] hover:text-[#1A1A1A] font-semibold"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-[#7C808A] hover:text-[#0F1115] font-semibold"
                 >
                   Temizle
                 </button>
@@ -116,8 +116,8 @@ export default function BlogClient({
               onClick={() => setSelectedCategory(cat)}
               className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
                 selectedCategory === cat
-                  ? "bg-[#1A1A1A] text-white shadow-xs"
-                  : "bg-white text-[#605F5F] border border-[#DDD7D0] hover:text-[#1A1A1A] hover:border-[#1A1A1A]"
+                  ? "bg-[#0F1115] text-white shadow-xs"
+                  : "bg-white text-[#4B4F58] border border-[#D6D4CC] hover:text-[#0F1115] hover:border-[#0F1115]"
               }`}
             >
               {cat}
@@ -130,7 +130,7 @@ export default function BlogClient({
           <div className="mb-14 sm:mb-16">
             <Link
               href={`/blog/${featuredPost.slug}`}
-              className="group block bg-white rounded-3xl sm:rounded-[2rem] border border-[#E6E1DC] overflow-hidden hover:border-[#1A1A1A]/40 transition-all duration-300 shadow-[0_4px_24px_rgba(0,0,0,0.03)] hover:shadow-xl"
+              className="group block bg-white rounded-3xl sm:rounded-[2rem] border border-[#E2E0D9] overflow-hidden hover:border-[#0F1115]/40 transition-all duration-300 shadow-[0_4px_24px_rgba(0,0,0,0.03)] hover:shadow-xl"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                 {/* Left: Big Cover Image */}
@@ -144,10 +144,10 @@ export default function BlogClient({
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-4 left-4 flex items-center gap-2">
-                    <span className="px-3 py-1 rounded-full bg-[#1A1A1A]/85 backdrop-blur-md text-white text-[11px] font-semibold tracking-wide">
+                    <span className="px-3 py-1 rounded-full bg-[#0F1115]/85 backdrop-blur-md text-white text-[11px] font-semibold tracking-wide">
                       {featuredPost.category || "Öne Çıkan"}
                     </span>
-                    <span className="px-2.5 py-1 rounded-full bg-[#FEF7AF] text-[#594C00] text-[10px] font-bold">
+                    <span className="px-2.5 py-1 rounded-full bg-[#C8F031] text-[#0F1115] text-[10px] font-bold">
                       ⭐ Editörün Seçimi
                     </span>
                   </div>
@@ -156,7 +156,7 @@ export default function BlogClient({
                 {/* Right: Content */}
                 <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6">
                   <div className="space-y-4">
-                    <div className="flex items-center gap-4 text-xs text-[#8C8C8C]">
+                    <div className="flex items-center gap-4 text-xs text-[#7C808A]">
                       {featuredPost.publishedAt && (
                         <span className="inline-flex items-center gap-1.5">
                           <Calendar className="w-3.5 h-3.5" />
@@ -171,24 +171,24 @@ export default function BlogClient({
                       )}
                     </div>
 
-                    <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1A1A1A] leading-snug group-hover:text-neutral-700 transition">
+                    <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F1115] leading-snug group-hover:text-neutral-700 transition">
                       {featuredPost.title}
                     </h2>
 
-                    <p className="text-sm sm:text-base text-[#7A7570] leading-relaxed line-clamp-3">
+                    <p className="text-sm sm:text-base text-[#4B4F58] leading-relaxed line-clamp-3">
                       {featuredPost.excerpt}
                     </p>
                   </div>
 
                   {/* Read More Action */}
-                  <div className="pt-4 border-t border-[#F0ECE7] flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-xs text-[#8C8C8C]">
+                  <div className="pt-4 border-t border-[#EAE8E1] flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-xs text-[#7C808A]">
                       {featuredPost.publishedAt && <span>{featuredPost.publishedAt}</span>}
                       {featuredPost.publishedAt && <span>•</span>}
                       <span>{featuredPost.readingTime || "5 dk okuma"}</span>
                     </div>
 
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1A1A1A] group-hover:translate-x-1 transition-transform">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F1115] group-hover:translate-x-1 transition-transform">
                       <span>Makaleyi İncele</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </span>
@@ -206,7 +206,7 @@ export default function BlogClient({
               <Link
                 key={post.id || post.slug}
                 href={`/blog/${post.slug}`}
-                className="group flex flex-col bg-white rounded-3xl border border-[#E6E1DC] overflow-hidden hover:border-[#1A1A1A]/40 transition-all duration-300 shadow-[0_4px_16px_rgba(0,0,0,0.02)] hover:shadow-lg"
+                className="group flex flex-col bg-white rounded-3xl border border-[#E2E0D9] overflow-hidden hover:border-[#0F1115]/40 transition-all duration-300 shadow-[0_4px_16px_rgba(0,0,0,0.02)] hover:shadow-lg"
               >
                 {/* Image */}
                 <div className="relative aspect-[16/10] overflow-hidden bg-neutral-100">
@@ -219,12 +219,12 @@ export default function BlogClient({
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-3 left-3 flex items-center gap-1.5">
-                    <span className="px-2.5 py-0.5 rounded-full bg-white/90 backdrop-blur-sm text-[#1A1A1A] text-[10px] font-bold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-white/90 backdrop-blur-sm text-[#0F1115] text-[10px] font-bold">
                       {post.category || "Genel"}
                     </span>
                   </div>
                   {post.readingTime && (
-                    <div className="absolute bottom-3 right-3 px-2 py-0.5 rounded-md bg-[#1A1A1A]/75 backdrop-blur-sm text-white text-[10px] font-mono">
+                    <div className="absolute bottom-3 right-3 px-2 py-0.5 rounded-md bg-[#0F1115]/75 backdrop-blur-sm text-white text-[10px] font-mono">
                       {post.readingTime}
                     </div>
                   )}
@@ -233,28 +233,28 @@ export default function BlogClient({
                 {/* Content */}
                 <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-2">
-                    <div className="flex items-center gap-2 text-[11px] text-[#8C8C8C]">
+                    <div className="flex items-center gap-2 text-[11px] text-[#7C808A]">
                       <span>{post.publishedAt || "Güncel"}</span>
                     </div>
 
-                    <h3 className="text-lg font-bold tracking-tight text-[#1A1A1A] leading-snug group-hover:text-neutral-700 transition line-clamp-2">
+                    <h3 className="text-lg font-bold tracking-tight text-[#0F1115] leading-snug group-hover:text-neutral-700 transition line-clamp-2">
                       {post.title}
                     </h3>
 
-                    <p className="text-xs text-[#7A7570] leading-relaxed line-clamp-3">
+                    <p className="text-xs text-[#4B4F58] leading-relaxed line-clamp-3">
                       {post.excerpt}
                     </p>
                   </div>
 
                   {/* Card Bottom Meta & Arrow */}
-                  <div className="pt-3 border-t border-[#F0ECE7] flex items-center justify-between">
-                    <span className="text-[11px] font-medium text-[#8C8C8C]">
+                  <div className="pt-3 border-t border-[#EAE8E1] flex items-center justify-between">
+                    <span className="text-[11px] font-medium text-[#7C808A]">
                       {post.readingTime || "5 dk okuma"}
                     </span>
 
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1A1A1A] group-hover:translate-x-0.5 transition-transform">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F1115] group-hover:translate-x-0.5 transition-transform">
                       <span>Devamını Oku</span>
-                      <span className="w-6 h-6 rounded-full bg-[#FAF9F6] border border-[#E6E1DC] flex items-center justify-center text-[#1A1A1A] group-hover:bg-[#1A1A1A] group-hover:text-white transition-colors">
+                      <span className="w-6 h-6 rounded-full bg-[#F9F8F5] border border-[#E2E0D9] flex items-center justify-center text-[#0F1115] group-hover:bg-[#0F1115] group-hover:text-white transition-colors">
                         <ArrowRight className="w-3 h-3" />
                       </span>
                     </span>
@@ -264,12 +264,12 @@ export default function BlogClient({
             ))}
           </div>
         ) : (
-          <div className="text-center py-20 bg-white rounded-3xl border border-[#E6E1DC] p-8 max-w-lg mx-auto space-y-4">
-            <BookOpen className="w-10 h-10 text-[#8C8C8C] mx-auto stroke-1" />
-            <h3 className="text-base font-bold text-[#1A1A1A]">
+          <div className="text-center py-20 bg-white rounded-3xl border border-[#E2E0D9] p-8 max-w-lg mx-auto space-y-4">
+            <BookOpen className="w-10 h-10 text-[#7C808A] mx-auto stroke-1" />
+            <h3 className="text-base font-bold text-[#0F1115]">
               Aradığınız kriterde yazı bulunamadı
             </h3>
-            <p className="text-xs text-[#8C8C8C]">
+            <p className="text-xs text-[#7C808A]">
               Farklı bir arama terimi deneyebilir veya kategoriyi "Tümü" olarak
               değiştirebilirsiniz.
             </p>
@@ -278,7 +278,7 @@ export default function BlogClient({
                 setSelectedCategory("Tümü");
                 setSearchQuery("");
               }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1A1A1A] text-white text-xs font-semibold hover:bg-neutral-800 transition"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0F1115] text-white text-xs font-semibold hover:bg-neutral-800 transition"
             >
               Filtreleri Temizle
             </button>
@@ -286,7 +286,7 @@ export default function BlogClient({
         )}
 
         {/* Bottom CTA / Newsletter Banner */}
-        <div className="mt-20 sm:mt-24 rounded-3xl bg-[#2A2E37] text-white p-8 sm:p-12 relative overflow-hidden">
+        <div className="mt-20 sm:mt-24 rounded-3xl bg-[#16191F] text-white p-8 sm:p-12 relative overflow-hidden">
           <div className="relative z-10 max-w-2xl space-y-4">
             <span className="px-3 py-1 rounded-full bg-white/10 text-white text-xs font-semibold tracking-wide">
               MICE & Acente Ekosistemi
@@ -302,7 +302,7 @@ export default function BlogClient({
             <div className="pt-2 flex items-center gap-3">
               <a
                 href="/#contact"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#1A1A1A] text-xs font-bold hover:bg-neutral-100 transition shadow-sm"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#0F1115] text-xs font-bold hover:bg-neutral-100 transition shadow-sm"
               >
                 <span>Hemen Demoyu İnceleyin</span>
                 <ArrowRight className="w-3.5 h-3.5" />

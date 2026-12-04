@@ -61,9 +61,9 @@ export default function PostViewClient({
     const flushList = () => {
       if (listItems.length > 0) {
         elements.push(
-          <ul key={`list-${elements.length}`} className="my-5 space-y-2.5 pl-6 list-disc marker:text-[#1A1A1A]">
+          <ul key={`list-${elements.length}`} className="my-5 space-y-2.5 pl-6 list-disc marker:text-[#0F1115]">
             {listItems.map((item, idx) => (
-              <li key={idx} className="text-base sm:text-[17px] text-[#2C2C2C] leading-relaxed">
+              <li key={idx} className="text-base sm:text-[17px] text-[#0F1115] leading-relaxed">
                 {parseInline(item)}
               </li>
             ))}
@@ -80,14 +80,14 @@ export default function PostViewClient({
       return parts.map((part, i) => {
         if (part.startsWith("**") && part.endsWith("**")) {
           return (
-            <strong key={i} className="font-bold text-[#1A1A1A]">
+            <strong key={i} className="font-bold text-[#0F1115]">
               {part.slice(2, -2)}
             </strong>
           );
         }
         if (part.startsWith("*") && part.endsWith("*")) {
           return (
-            <em key={i} className="italic text-[#1A1A1A]">
+            <em key={i} className="italic text-[#0F1115]">
               {part.slice(1, -1)}
             </em>
           );
@@ -96,7 +96,7 @@ export default function PostViewClient({
           return (
             <code
               key={i}
-              className="px-1.5 py-0.5 rounded bg-[#EAE6E1] text-xs font-mono text-[#1A1A1A]"
+              className="px-1.5 py-0.5 rounded bg-[#E2E0D9] text-xs font-mono text-[#0F1115]"
             >
               {part.slice(1, -1)}
             </code>
@@ -115,7 +115,7 @@ export default function PostViewClient({
         elements.push(
           <h2
             key={index}
-            className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1A1A1A] mt-10 mb-4 pt-4 border-t border-[#EAE6E1]/60"
+            className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F1115] mt-10 mb-4 pt-4 border-t border-[#E2E0D9]/60"
           >
             {parseInline(trimmed.replace(/^##\s+/, ""))}
           </h2>
@@ -129,7 +129,7 @@ export default function PostViewClient({
         elements.push(
           <h3
             key={index}
-            className="text-xl sm:text-2xl font-bold tracking-tight text-[#1A1A1A] mt-8 mb-3"
+            className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F1115] mt-8 mb-3"
           >
             {parseInline(trimmed.replace(/^###\s+/, ""))}
           </h3>
@@ -143,7 +143,7 @@ export default function PostViewClient({
         elements.push(
           <blockquote
             key={index}
-            className="my-6 p-5 sm:p-6 rounded-2xl bg-[#FEF7AF]/30 border-l-4 border-[#1A1A1A] text-base sm:text-lg italic text-[#2A2A2A] font-medium"
+            className="my-6 p-5 sm:p-6 rounded-2xl bg-[#C8F031]/30 border-l-4 border-[#0F1115] text-base sm:text-lg italic text-[#0F1115] font-medium"
           >
             {parseInline(trimmed.replace(/^>\s+/, ""))}
           </blockquote>
@@ -155,7 +155,7 @@ export default function PostViewClient({
       if (trimmed === "---") {
         flushList();
         elements.push(
-          <hr key={index} className="my-8 border-[#EAE6E1]" />
+          <hr key={index} className="my-8 border-[#E2E0D9]" />
         );
         return;
       }
@@ -185,7 +185,7 @@ export default function PostViewClient({
       elements.push(
         <p
           key={index}
-          className="text-base sm:text-[17px] text-[#2C2C2C] leading-[1.8] my-4"
+          className="text-base sm:text-[17px] text-[#0F1115] leading-[1.8] my-4"
         >
           {parseInline(trimmed)}
         </p>
@@ -200,7 +200,7 @@ export default function PostViewClient({
     <>
       {/* Top Reading Progress Bar */}
       <div
-        className="fixed top-0 left-0 h-1 bg-[#1A1A1A] z-50 transition-all duration-150 ease-out"
+        className="fixed top-0 left-0 h-1 bg-[#0F1115] z-50 transition-all duration-150 ease-out"
         style={{ width: `${scrollProgress}%` }}
       />
 
@@ -210,7 +210,7 @@ export default function PostViewClient({
           <div className="mb-8">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-xs font-bold text-[#605F5F] hover:text-[#1A1A1A] transition"
+              className="inline-flex items-center gap-2 text-xs font-bold text-[#4B4F58] hover:text-[#0F1115] transition"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Tüm Blog Yazılarına Dön</span>
@@ -220,36 +220,36 @@ export default function PostViewClient({
           {/* Article Header */}
           <header className="space-y-6 mb-10">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="px-3.5 py-1 rounded-full bg-white border border-[#DDD7D0] text-[#1A1A1A] text-xs font-bold shadow-2xs">
+              <span className="px-3.5 py-1 rounded-full bg-white border border-[#D6D4CC] text-[#0F1115] text-xs font-bold shadow-2xs">
                 {post.category || "MICE & Kongre"}
               </span>
               {post.readingTime && (
-                <span className="inline-flex items-center gap-1.5 text-xs text-[#8C8C8C] font-mono">
+                <span className="inline-flex items-center gap-1.5 text-xs text-[#7C808A] font-mono">
                   <Clock className="w-3.5 h-3.5" />
                   <span>{post.readingTime}</span>
                 </span>
               )}
               {post.publishedAt && (
-                <span className="inline-flex items-center gap-1.5 text-xs text-[#8C8C8C]">
+                <span className="inline-flex items-center gap-1.5 text-xs text-[#7C808A]">
                   <Calendar className="w-3.5 h-3.5" />
                   <span>{post.publishedAt}</span>
                 </span>
               )}
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#1A1A1A] leading-[1.12]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#0F1115] leading-[1.12]">
               {post.title}
             </h1>
 
             {post.excerpt && (
-              <p className="text-lg sm:text-xl text-[#605F5F] leading-relaxed">
+              <p className="text-lg sm:text-xl text-[#4B4F58] leading-relaxed">
                 {post.excerpt}
               </p>
             )}
 
             {/* Meta Bar: Date, Reading Time & Share */}
-            <div className="pt-4 border-t border-[#EAE6E1] flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3 text-xs text-[#8C8C8C]">
+            <div className="pt-4 border-t border-[#E2E0D9] flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-3 text-xs text-[#7C808A]">
                 {post.publishedAt && (
                   <span className="flex items-center gap-1.5 font-medium">
                     <Calendar className="w-3.5 h-3.5" />
@@ -268,7 +268,7 @@ export default function PostViewClient({
                 <button
                   onClick={handleCopyLink}
                   title="Linki Kopyala"
-                  className="p-2 rounded-full bg-white border border-[#DDD7D0] text-[#1A1A1A] hover:bg-[#FAF9F6] transition shadow-2xs relative"
+                  className="p-2 rounded-full bg-white border border-[#D6D4CC] text-[#0F1115] hover:bg-[#F9F8F5] transition shadow-2xs relative"
                 >
                   {copied ? (
                     <Check className="w-4 h-4 text-emerald-600" />
@@ -283,7 +283,7 @@ export default function PostViewClient({
                   target="_blank"
                   rel="noopener noreferrer"
                   title="X (Twitter)'da Paylaş"
-                  className="p-2 rounded-full bg-white border border-[#DDD7D0] text-[#1A1A1A] hover:bg-[#FAF9F6] transition shadow-2xs"
+                  className="p-2 rounded-full bg-white border border-[#D6D4CC] text-[#0F1115] hover:bg-[#F9F8F5] transition shadow-2xs"
                 >
                   <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -296,7 +296,7 @@ export default function PostViewClient({
                   target="_blank"
                   rel="noopener noreferrer"
                   title="LinkedIn'de Paylaş"
-                  className="p-2 rounded-full bg-white border border-[#DDD7D0] text-[#1A1A1A] hover:bg-[#FAF9F6] transition shadow-2xs"
+                  className="p-2 rounded-full bg-white border border-[#D6D4CC] text-[#0F1115] hover:bg-[#F9F8F5] transition shadow-2xs"
                 >
                   <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                     <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
@@ -319,7 +319,7 @@ export default function PostViewClient({
 
           {/* Featured Cover Image */}
           {post.coverImage && (
-            <div className="mb-12 rounded-3xl overflow-hidden border border-[#E6E1DC] shadow-md bg-neutral-100">
+            <div className="mb-12 rounded-3xl overflow-hidden border border-[#E2E0D9] shadow-md bg-neutral-100">
               <img
                 src={post.coverImage}
                 alt={post.title}
@@ -329,21 +329,21 @@ export default function PostViewClient({
           )}
 
           {/* Main Article Content */}
-          <div className="bg-white rounded-3xl sm:rounded-[2rem] p-6 sm:p-10 lg:p-12 border border-[#E6E1DC] shadow-xs">
+          <div className="bg-white rounded-3xl sm:rounded-[2rem] p-6 sm:p-10 lg:p-12 border border-[#E2E0D9] shadow-xs">
             <div className="article-body">
               {renderMarkdown(post.content)}
             </div>
 
             {/* Tags */}
             {Array.isArray(post.tags) && post.tags.length > 0 && (
-              <div className="mt-12 pt-6 border-t border-[#EAE6E1] flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold text-[#8C8C8C] mr-2">
+              <div className="mt-12 pt-6 border-t border-[#E2E0D9] flex flex-wrap items-center gap-2">
+                <span className="text-xs font-bold text-[#7C808A] mr-2">
                   Etiketler:
                 </span>
                 {post.tags.map((tag: string, i: number) => (
                   <span
                     key={i}
-                    className="px-3 py-1 rounded-full bg-[#FAF9F6] border border-[#DDD7D0] text-xs font-medium text-[#605F5F]"
+                    className="px-3 py-1 rounded-full bg-[#F9F8F5] border border-[#D6D4CC] text-xs font-medium text-[#4B4F58]"
                   >
                     #{tag}
                   </span>
@@ -357,16 +357,16 @@ export default function PostViewClient({
             <div className="mt-16 sm:mt-20">
               <div className="flex items-center justify-between mb-8">
                 <div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-[#1A1A1A]">
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#0F1115]">
                     İlginizi Çekebilecek Diğer Yazılar
                   </h3>
-                  <p className="text-xs text-[#8C8C8C] mt-1">
+                  <p className="text-xs text-[#7C808A] mt-1">
                     Operasyonel verimliliğinizi artıracak sektörel rehberler
                   </p>
                 </div>
                 <Link
                   href="/blog"
-                  className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-[#1A1A1A] hover:underline"
+                  className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-[#0F1115] hover:underline"
                 >
                   <span>Tümünü Gör</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -378,7 +378,7 @@ export default function PostViewClient({
                   <Link
                     key={rel.id || rel.slug}
                     href={`/blog/${rel.slug}`}
-                    className="group bg-white rounded-3xl border border-[#E6E1DC] overflow-hidden hover:border-[#1A1A1A]/40 transition shadow-xs flex flex-col"
+                    className="group bg-white rounded-3xl border border-[#E2E0D9] overflow-hidden hover:border-[#0F1115]/40 transition shadow-xs flex flex-col"
                   >
                     <div className="aspect-[16/9] overflow-hidden bg-neutral-100">
                       <img
@@ -392,14 +392,14 @@ export default function PostViewClient({
                     </div>
                     <div className="p-6 flex-1 flex flex-col justify-between space-y-3">
                       <div>
-                        <span className="text-[10px] font-bold text-[#8C8C8C] uppercase tracking-wider block mb-1">
+                        <span className="text-[10px] font-bold text-[#7C808A] uppercase tracking-wider block mb-1">
                           {rel.category}
                         </span>
-                        <h4 className="text-base font-bold text-[#1A1A1A] leading-snug group-hover:text-neutral-700 transition line-clamp-2">
+                        <h4 className="text-base font-bold text-[#0F1115] leading-snug group-hover:text-neutral-700 transition line-clamp-2">
                           {rel.title}
                         </h4>
                       </div>
-                      <span className="inline-flex items-center gap-1 text-xs font-bold text-[#1A1A1A] group-hover:translate-x-1 transition-transform">
+                      <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0F1115] group-hover:translate-x-1 transition-transform">
                         <span>Yazıyı Oku</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </span>
@@ -411,7 +411,7 @@ export default function PostViewClient({
           )}
 
           {/* Bottom CTA Banner */}
-          <div className="mt-16 rounded-3xl bg-[#2A2E37] text-white p-8 sm:p-10 text-center space-y-4">
+          <div className="mt-16 rounded-3xl bg-[#16191F] text-white p-8 sm:p-10 text-center space-y-4">
             <h3 className="text-xl sm:text-2xl font-bold text-white">
               Acente Süreçlerinizi Bugün Dijitalleştirin
             </h3>
@@ -422,7 +422,7 @@ export default function PostViewClient({
             <div className="pt-2">
               <a
                 href="/#contact"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#1A1A1A] text-xs font-bold hover:bg-neutral-100 transition shadow-sm"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#0F1115] text-xs font-bold hover:bg-neutral-100 transition shadow-sm"
               >
                 <span>Hemen Demoyu İnceleyin</span>
                 <ArrowRight className="w-3.5 h-3.5" />

@@ -58,7 +58,7 @@ export default function Integrations({ content }: { content?: any }) {
       svg: (
         <div className="flex flex-col items-center">
           <div className="w-7 h-4 bg-gradient-to-r from-amber-400 to-rose-500 rounded-t-full mb-0.5" />
-          <span className="text-[10px] font-bold tracking-tight text-[#1A1A1A]">logo</span>
+          <span className="text-[10px] font-bold tracking-tight text-[#0F1115]">logo</span>
         </div>
       ),
     },
@@ -126,15 +126,15 @@ export default function Integrations({ content }: { content?: any }) {
   const col2 = allTiles.slice(half);
 
   return (
-    <section id="integrations" className="py-20 sm:py-28 bg-[#F4F2EE] relative overflow-hidden">
+    <section id="integrations" className="py-20 sm:py-28 bg-[#F4F3EF] relative overflow-hidden">
       <div className="grovia-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Column: Heading, Subtitle, CTA, Steps */}
           <div className="lg:col-span-6 space-y-6">
-            <h2 className="custom-section-title text-4xl sm:text-5xl font-normal tracking-tight text-[#1A1A1A] leading-[1.08]">
+            <h2 className="custom-section-title text-4xl sm:text-5xl font-normal tracking-tight text-[#0F1115] leading-[1.08]">
               {title}
             </h2>
-            <p className="custom-section-sub text-base sm:text-lg text-[#7A7570] leading-relaxed max-w-lg">
+            <p className="custom-section-sub text-base sm:text-lg text-[#4B4F58] leading-relaxed max-w-lg">
               {subtitle}
             </p>
 
@@ -151,7 +151,7 @@ export default function Integrations({ content }: { content?: any }) {
             </div>
 
             {/* Subtle plus separators matching screenshot */}
-            <div className="flex items-center gap-10 text-[#C9C4BE] font-light text-base select-none py-3">
+            <div className="flex items-center gap-10 text-[#C4C2BA] font-light text-base select-none py-3">
               <span>+</span>
               <span>+</span>
               <span>+</span>
@@ -162,10 +162,10 @@ export default function Integrations({ content }: { content?: any }) {
             <div className="space-y-4 pt-1">
               {steps.map((st: any) => (
                 <div key={st.number} className="flex items-center gap-3.5">
-                  <span className="w-6 h-6 rounded-full bg-[#1A1A1A] text-white flex items-center justify-center text-xs font-mono font-medium shrink-0">
+                  <span className="w-6 h-6 rounded-full bg-[#0F1115] text-white flex items-center justify-center text-xs font-mono font-medium shrink-0">
                     {st.number}
                   </span>
-                  <span className="text-sm font-medium text-[#2A2A2A]">
+                  <span className="text-sm font-medium text-[#0F1115]">
                     {st.text}
                   </span>
                 </div>
@@ -180,7 +180,7 @@ export default function Integrations({ content }: { content?: any }) {
               {col1.map((tile: any, i: number) => (
                 <div
                   key={tile.id || i}
-                  className="bg-white/80 hover:bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col items-center justify-center aspect-square border border-[#E6E1DC] shadow-[0_4px_16px_rgba(0,0,0,0.02)] transition-all duration-300 hover:scale-105 hover:shadow-md cursor-pointer group"
+                  className="bg-white/80 hover:bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col items-center justify-center aspect-square border border-[#E2E0D9] shadow-[0_4px_16px_rgba(0,0,0,0.02)] transition-all duration-300 hover:scale-105 hover:shadow-md cursor-pointer group"
                 >
                   {tile.logoUrl ? (
                     <img
@@ -194,14 +194,14 @@ export default function Integrations({ content }: { content?: any }) {
                     </div>
                   ) : (
                     <div className="flex flex-col items-center text-center">
-                      <div className="w-12 h-12 rounded-2xl bg-[#FAF9F6] border border-[#EDE8E3] flex items-center justify-center text-2xl mb-2 shadow-2xs group-hover:bg-[#FEF7AF]/70 transition-colors">
+                      <div className="w-12 h-12 rounded-2xl bg-[#F9F8F5] border border-[#E2E0D9] flex items-center justify-center text-2xl mb-2 shadow-2xs group-hover:bg-[#C8F031]/70 transition-colors">
                         <span>{tile.icon || "⚡"}</span>
                       </div>
-                      <span className="text-xs font-bold text-[#1A1A1A] tracking-tight leading-tight block">
+                      <span className="text-xs font-bold text-[#0F1115] tracking-tight leading-tight block">
                         {tile.name}
                       </span>
                       {tile.category && (
-                        <span className="text-[10px] text-[#7A7570] font-medium mt-0.5 block">
+                        <span className="text-[10px] text-[#4B4F58] font-medium mt-0.5 block">
                           {tile.category}
                         </span>
                       )}
@@ -216,7 +216,7 @@ export default function Integrations({ content }: { content?: any }) {
               {col2.map((tile: any, i: number) => (
                 <div
                   key={tile.id || i}
-                  className="bg-white/80 hover:bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col items-center justify-center aspect-square border border-[#E6E1DC] shadow-[0_4px_16px_rgba(0,0,0,0.02)] transition-all duration-300 hover:scale-105 hover:shadow-md cursor-pointer group"
+                  className="bg-white/80 hover:bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col items-center justify-center aspect-square border border-[#E2E0D9] shadow-[0_4px_16px_rgba(0,0,0,0.02)] transition-all duration-300 hover:scale-105 hover:shadow-md cursor-pointer group"
                 >
                   {tile.logoUrl ? (
                     <img
@@ -230,14 +230,14 @@ export default function Integrations({ content }: { content?: any }) {
                     </div>
                   ) : (
                     <div className="flex flex-col items-center text-center">
-                      <div className="w-12 h-12 rounded-2xl bg-[#FAF9F6] border border-[#EDE8E3] flex items-center justify-center text-2xl mb-2 shadow-2xs group-hover:bg-[#FEF7AF]/70 transition-colors">
+                      <div className="w-12 h-12 rounded-2xl bg-[#F9F8F5] border border-[#E2E0D9] flex items-center justify-center text-2xl mb-2 shadow-2xs group-hover:bg-[#C8F031]/70 transition-colors">
                         <span>{tile.icon || "⚡"}</span>
                       </div>
-                      <span className="text-xs font-bold text-[#1A1A1A] tracking-tight leading-tight block">
+                      <span className="text-xs font-bold text-[#0F1115] tracking-tight leading-tight block">
                         {tile.name}
                       </span>
                       {tile.category && (
-                        <span className="text-[10px] text-[#7A7570] font-medium mt-0.5 block">
+                        <span className="text-[10px] text-[#4B4F58] font-medium mt-0.5 block">
                           {tile.category}
                         </span>
                       )}
