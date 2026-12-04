@@ -4,7 +4,6 @@ import { ProductMark } from "@/components/brand/ProductMarks";
 
 export default function Hero({
   buttons,
-  references,
 }: {
   content?: any;
   brand?: any;
@@ -14,8 +13,6 @@ export default function Hero({
 }) {
   const ctaText = buttons?.heroPrimaryText || "Bize Ulaşın";
   const ctaHref = buttons?.heroPrimaryHref || "#contact";
-
-  const logos: any[] = references?.logos?.length ? references.logos : [];
 
   return (
     <>
@@ -141,32 +138,6 @@ export default function Hero({
         </div>
       </section>
 
-      {/* ===== Referanslar ===== */}
-      {logos.length > 0 && (
-        <section className="py-16 sm:py-20 border-b border-[#0F1115]/10">
-          <div className="grovia-container grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            <div className="md:col-span-4">
-              <span className="ci-eyebrow">Birlikte çalıştıklarımız</span>
-            </div>
-            <div className="md:col-span-8 flex flex-wrap items-center gap-x-12 gap-y-6">
-              {logos.map((logo: any, idx: number) =>
-                logo.logoUrl || logo.imageUrl ? (
-                  <img
-                    key={idx}
-                    src={logo.logoUrl || logo.imageUrl}
-                    alt={logo.name || "Referans"}
-                    className="h-8 w-auto max-w-[140px] object-contain grayscale opacity-70"
-                  />
-                ) : (
-                  <span key={idx} className="text-base font-bold tracking-[-0.02em] text-[#0F1115]/60">
-                    {logo.name}
-                  </span>
-                )
-              )}
-            </div>
-          </div>
-        </section>
-      )}
     </>
   );
 }
