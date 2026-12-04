@@ -269,9 +269,38 @@ const EMAIL_BRAND = {
   line: "#E2E0D9",
   accent: "#C8F031",
   font: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
-  logoUrl: "https://www.codeicon.co/brand/email/codeicon-logo@2x.png",
   siteUrl: "https://www.codeicon.co",
 };
+
+/**
+ * ci-cursor logosu saf HTML ile: görsel engellense de her e-posta programında görünür.
+ * ">" komut imleci + nokta + lime çizgi + CODEICON yazısı.
+ */
+function emailLogoHtml(): string {
+  const b = EMAIL_BRAND;
+  return `<a href="${b.siteUrl}" style="text-decoration: none; color: ${b.ink};">
+                      <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                        <tr>
+                          <td valign="middle" style="font-family: 'Arial Black', Arial, Helvetica, sans-serif; font-size: 28px; line-height: 28px; font-weight: 900; color: ${b.ink}; padding: 0 2px 0 0;">&gt;</td>
+                          <td valign="middle" style="padding: 0;">
+                            <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                              <tr>
+                                <td align="right" style="padding: 0 0 6px 0; font-size: 0; line-height: 0;">
+                                  <span style="display: inline-block; width: 8px; height: 8px; background-color: ${b.ink}; border-radius: 6px;"></span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td style="padding: 0; font-size: 0; line-height: 0;">
+                                  <span style="display: inline-block; width: 15px; height: 8px; background-color: ${b.accent}; border-radius: 8px;"></span>
+                                </td>
+                              </tr>
+                            </table>
+                          </td>
+                          <td valign="middle" style="padding: 0 0 0 12px; font-family: ${b.font}; font-size: 20px; line-height: 20px; font-weight: 700; letter-spacing: -0.03em; color: ${b.ink};">CODEICON</td>
+                        </tr>
+                      </table>
+                    </a>`;
+}
 
 /** Route, mesajın başına "[İlgilenilen Sistem: X]" ekliyor; e-postada ayrı alan olarak gösterilir. */
 function splitSystemFromMessage(message: string): { system: string | null; body: string } {
@@ -331,9 +360,7 @@ export function buildContactEmailHtml(payload: ContactMailPayload, dateFormatted
                 <!-- Logo -->
                 <tr>
                   <td style="padding: 28px 32px 24px 32px; border-bottom: 1px solid ${b.line};">
-                    <a href="${b.siteUrl}" style="text-decoration: none;">
-                      <img src="${b.logoUrl}" width="140" height="25" alt="CODEICON" style="display: block; border: 0; width: 140px; height: auto;">
-                    </a>
+${emailLogoHtml()}
                   </td>
                 </tr>
 
