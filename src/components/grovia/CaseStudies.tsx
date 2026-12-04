@@ -140,14 +140,14 @@ export default function CaseStudies({ content }: { content?: any }) {
   const visibleStories = showAll ? stories : stories.slice(0, 4);
 
   return (
-    <section id="references" className="py-20 sm:py-28 bg-[#F4F2EE] relative">
+    <section id="references" className="py-20 sm:py-28 bg-[#F4F3EF] relative">
       <div className="grovia-container">
         {/* Header matching Grovia Screenshot 7 */}
         <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-          <h2 className="custom-section-title text-4xl sm:text-5xl font-normal tracking-tight text-[#1A1A1A] mb-4 leading-tight">
+          <h2 className="custom-section-title text-4xl sm:text-5xl font-normal tracking-tight text-[#0F1115] mb-4 leading-tight">
             {title}
           </h2>
-          <p className="custom-section-sub text-base sm:text-lg text-[#7A7570] leading-relaxed">
+          <p className="custom-section-sub text-base sm:text-lg text-[#4B4F58] leading-relaxed">
             {subtitle}
           </p>
         </div>
@@ -157,7 +157,7 @@ export default function CaseStudies({ content }: { content?: any }) {
           {visibleStories.map((story: any) => (
             <div
               key={story.id}
-              className="bg-white rounded-[2rem] p-5 sm:p-6 border border-[#E6E1DC] shadow-[0_10px_30px_rgba(0,0,0,0.02)] flex flex-col justify-between hover:shadow-md transition-all duration-300"
+              className="bg-white rounded-[2rem] p-5 sm:p-6 border border-[#E2E0D9] shadow-[0_10px_30px_rgba(0,0,0,0.02)] flex flex-col justify-between hover:shadow-md transition-all duration-300"
             >
               {/* Product Render / Image Banner */}
               <div className="rounded-2xl overflow-hidden relative aspect-[16/10] bg-neutral-100 flex items-center justify-center p-6">
@@ -200,10 +200,10 @@ export default function CaseStudies({ content }: { content?: any }) {
 
               {/* Text Info */}
               <div className="pt-5 pb-2">
-                <h3 className="custom-card-title text-xl font-normal text-[#1A1A1A] mb-1.5">
+                <h3 className="custom-card-title text-xl font-normal text-[#0F1115] mb-1.5">
                   {story.title}
                 </h3>
-                <p className="text-sm text-[#7A7570] leading-relaxed">
+                <p className="text-sm text-[#4B4F58] leading-relaxed">
                   {story.description}
                 </p>
               </div>
@@ -215,14 +215,14 @@ export default function CaseStudies({ content }: { content?: any }) {
         <div className="flex justify-center mb-16 sm:mb-20">
           <button
             onClick={() => setShowAll(!showAll)}
-            className="bg-white border border-[#DCD6D0] hover:border-[#1A1A1A] rounded-full px-6 py-2.5 text-sm font-medium text-[#1A1A1A] shadow-xs transition-all hover:bg-neutral-50 cursor-pointer"
+            className="bg-white border border-[#D6D4CC] hover:border-[#0F1115] rounded-full px-6 py-2.5 text-sm font-medium text-[#0F1115] shadow-xs transition-all hover:bg-neutral-50 cursor-pointer"
           >
             {showAll ? (content?.ctaLessText || "Daha Az Göster") : (content?.ctaText || "Daha Fazla Göster")}
           </button>
         </div>
 
         {/* Spaced Plus Separators matching Grovia Screenshot 8 */}
-        <div className="flex items-center justify-center gap-12 text-[#C9C4BE] font-light text-base select-none mb-14 sm:mb-16">
+        <div className="flex items-center justify-center gap-12 text-[#C4C2BA] font-light text-base select-none mb-14 sm:mb-16">
           <span>+</span>
           <span>+</span>
           <span>+</span>
@@ -235,28 +235,28 @@ export default function CaseStudies({ content }: { content?: any }) {
           {testimonials.map((t: any, idx: number) => (
             <div
               key={idx}
-              className="bg-white rounded-[2rem] p-6 sm:p-7 border border-[#E6E1DC] shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col justify-between"
+              className="bg-white rounded-[2rem] p-6 sm:p-7 border border-[#E2E0D9] shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col justify-between"
             >
               <div>
                 {/* Terracotta / Coral quote mark */}
                 <div className="text-3xl font-serif text-[#D96B43] mb-3 leading-none select-none">
                   “
                 </div>
-                <p className="text-sm text-[#2A2A2A] leading-relaxed mb-6 font-normal">
+                <p className="text-sm text-[#0F1115] leading-relaxed mb-6 font-normal">
                   {t.quote}
                 </p>
               </div>
 
               {/* Author & Photo */}
-              <div className="flex items-center justify-between pt-4 border-t border-[#F0ECE6]">
+              <div className="flex items-center justify-between pt-4 border-t border-[#EAE8E1]">
                 <div>
-                  <div className="text-sm font-medium text-[#1A1A1A]">{t.author}</div>
-                  <div className="text-xs text-[#7A7570]">{t.role}</div>
+                  <div className="text-sm font-medium text-[#0F1115]">{t.author}</div>
+                  <div className="text-xs text-[#4B4F58]">{t.role}</div>
                 </div>
                 <img
                   src={t.avatar}
                   alt={t.author}
-                  className="w-12 h-12 rounded-xl object-cover shrink-0 border border-[#E6E1DC]"
+                  className="w-12 h-12 rounded-xl object-cover shrink-0 border border-[#E2E0D9]"
                 />
               </div>
             </div>

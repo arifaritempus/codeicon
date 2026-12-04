@@ -1,5 +1,20 @@
 import type { Metadata } from "next";
+import { Plus_Jakarta_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const fraunces = Fraunces({
+  subsets: ["latin", "latin-ext"],
+  style: ["italic"],
+  variable: "--font-fraunces",
+  display: "swap",
+});
+
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.codeicon.co"),
@@ -76,11 +91,9 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  other: {
-    "geo.region": "TR-34",
-    "geo.placename": "Istanbul",
-    "geo.position": "41.0082;28.9784",
-    "ICBM": "41.0082, 28.9784",
+  icons: {
+    icon: [{ url: "/brand/ci-cursor-mark.svg", type: "image/svg+xml" }, { url: "/favicon.ico" }],
+    apple: "/brand/codeicon-ci-cursor-vertical-dark@2x.png",
   },
 };
 
@@ -92,21 +105,20 @@ const structuredData = {
       "@id": "https://www.codeicon.co/#organization",
       name: "CODEICON",
       url: "https://www.codeicon.co",
-      logo: "https://www.codeicon.co/favicon.ico",
+      logo: "https://www.codeicon.co/brand/codeicon-ci-cursor-vertical-dark@2x.png",
       description:
         "MICE acente sistemi, ARCH OS mimarlık & şantiye yönetimi, KKTC Bordro ERP ve mobil randevu teknolojileri üreten kurumsal yazılım şirketi.",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "İstanbul",
-        addressRegion: "Marmara",
-        addressCountry: "TR",
-      },
+      areaServed: [
+        { "@type": "Country", name: "Türkiye" },
+        { "@type": "Country", name: "Kuzey Kıbrıs Türk Cumhuriyeti" },
+        { "@type": "Country", name: "Birleşik Arap Emirlikleri" },
+      ],
       contactPoint: {
         "@type": "ContactPoint",
         email: "hello@codeicon.co",
         telephone: "+90-533-889-99-44",
         contactType: "customer support",
-        areaServed: ["TR", "CY", "GLOBAL"],
+        areaServed: ["TR", "CY", "AE"],
         availableLanguage: ["Turkish", "English"],
       },
     },
@@ -128,7 +140,7 @@ const structuredData = {
     {
       "@type": "SoftwareApplication",
       "@id": "https://www.codeicon.co/#mice-os",
-      name: "CODEICON MICE Agency OS",
+      name: "MICEOS",
       applicationCategory: "BusinessApplication",
       operatingSystem: "Cloud / Web",
       description:
@@ -151,7 +163,8 @@ const structuredData = {
     {
       "@type": "SoftwareApplication",
       "@id": "https://www.codeicon.co/#kongre-os",
-      name: "KONGRE Cloud SaaS",
+      name: "CONGROS",
+      url: "https://congros.codeicon.co",
       applicationCategory: "BusinessApplication",
       operatingSystem: "Cloud / Web",
       description:
@@ -174,7 +187,7 @@ const structuredData = {
     {
       "@type": "SoftwareApplication",
       "@id": "https://www.codeicon.co/#arch-os",
-      name: "ARCH OS (Architectural Office OS)",
+      name: "ARCHOS",
       applicationCategory: "BusinessApplication",
       operatingSystem: "Cloud / Web",
       description:
@@ -261,20 +274,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="tr">
+    <html lang="tr" className={`${jakarta.variable} ${fraunces.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,700&family=Fragment+Mono&family=Geist:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body className="antialiased bg-[#F4F2EE] text-[#1A1A1A]">
+      <body className="antialiased bg-[#F4F3EF] text-[#0F1115]">
         {children}
       </body>
     </html>

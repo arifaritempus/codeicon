@@ -90,7 +90,7 @@ export default function Pricing({ content }: { content?: any }) {
   return (
     <section id="pricing" className="py-8 sm:py-12 px-3 sm:px-6 max-w-7xl mx-auto">
       {/* Curved Dark Band Container matching Grovia Screenshot 6 */}
-      <div className="relative rounded-[2.5rem] bg-[#2A2E37] text-white p-8 sm:p-12 md:p-16 lg:p-20 overflow-hidden border border-white/10 shadow-2xl">
+      <div className="relative rounded-[2.5rem] bg-[#16191F] text-white p-8 sm:p-12 md:p-16 lg:p-20 overflow-hidden border border-white/10 shadow-2xl">
         {/* Ambient Bloom Background Glow */}
         <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-to-tr from-[#E07A5F]/20 via-[#9B51E0]/20 to-transparent rounded-full blur-3xl pointer-events-none" />
 
@@ -115,7 +115,7 @@ export default function Pricing({ content }: { content?: any }) {
                 onClick={() => setBillingCycle("monthly")}
                 className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
                   billingCycle === "monthly"
-                    ? "bg-white text-[#1A1A1A] shadow-md"
+                    ? "bg-white text-[#0F1115] shadow-md"
                     : "text-white/80 hover:text-white"
                 }`}
               >
@@ -126,7 +126,7 @@ export default function Pricing({ content }: { content?: any }) {
                 onClick={() => setBillingCycle("annual")}
                 className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5 ${
                   billingCycle === "annual"
-                    ? "bg-[#FEF7AF] text-[#1A1A1A] shadow-md"
+                    ? "bg-[#C8F031] text-[#0F1115] shadow-md"
                     : "text-white/80 hover:text-white"
                 }`}
               >
@@ -159,7 +159,7 @@ export default function Pricing({ content }: { content?: any }) {
                         <div
                           className={`w-8 h-8 rounded-xl flex items-center justify-center transition-all ${
                             isActive
-                              ? "bg-white text-[#1A1A1A] shadow-md scale-105"
+                              ? "bg-white text-[#0F1115] shadow-md scale-105"
                               : "bg-white/10 text-white"
                           }`}
                         >
@@ -174,7 +174,7 @@ export default function Pricing({ content }: { content?: any }) {
                               <span
                                 className={`text-[10px] font-medium px-2 py-0.5 rounded-full transition-all ${
                                   isActive
-                                    ? "bg-[#FEF7AF] text-[#1A1A1A] font-semibold"
+                                    ? "bg-[#C8F031] text-[#0F1115] font-semibold"
                                     : "bg-white/10 text-white/70"
                                 }`}
                               >
@@ -194,7 +194,7 @@ export default function Pricing({ content }: { content?: any }) {
                       <div
                         className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
                           isActive
-                            ? "bg-[#FEF7AF] text-[#1A1A1A] shadow-sm rotate-0"
+                            ? "bg-[#C8F031] text-[#0F1115] shadow-sm rotate-0"
                             : "bg-white/5 text-white/40 -rotate-45"
                         }`}
                       >
@@ -225,9 +225,9 @@ export default function Pricing({ content }: { content?: any }) {
                             </div>
                           </div>
 
-                          <div className="bg-[#FEF7AF]/10 rounded-xl p-2.5 border border-[#FEF7AF]/25">
+                          <div className="bg-[#C8F031]/10 rounded-xl p-2.5 border border-[#C8F031]/25">
                             <div className="flex items-center justify-between">
-                              <span className="text-[10px] text-[#FEF7AF] uppercase font-semibold">
+                              <span className="text-[10px] text-[#C8F031] uppercase font-semibold">
                                 Yıllık Ödeme
                               </span>
                               <span className="text-[9px] font-bold text-emerald-300 bg-emerald-500/25 px-1 py-0.2 rounded">
@@ -235,7 +235,7 @@ export default function Pricing({ content }: { content?: any }) {
                               </span>
                             </div>
                             <div className="flex items-baseline gap-1 mt-0.5">
-                              <span className="text-sm font-bold text-[#FEF7AF]">
+                              <span className="text-sm font-bold text-[#C8F031]">
                                 {currency}{p.priceAnnual}
                               </span>
                               <span className="text-[10px] text-white/50">/ay</span>
@@ -251,7 +251,7 @@ export default function Pricing({ content }: { content?: any }) {
                           <div className="space-y-1.5 pt-1">
                             {p.features.slice(0, 2).map((feat: string, fIdx: number) => (
                               <div key={fIdx} className="flex items-center gap-2 text-xs text-white/80">
-                                <Check className="w-3.5 h-3.5 text-[#FEF7AF] shrink-0" />
+                                <Check className="w-3.5 h-3.5 text-[#C8F031] shrink-0" />
                                 <span className="truncate">{feat}</span>
                               </div>
                             ))}
@@ -270,22 +270,22 @@ export default function Pricing({ content }: { content?: any }) {
                 <img
                   src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=60&auto=format&fit=crop&q=80"
                   alt="Customer"
-                  className="w-7 h-7 rounded-full border border-[#2A2E37] object-cover"
+                  className="w-7 h-7 rounded-full border border-[#16191F] object-cover"
                 />
                 <img
                   src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&auto=format&fit=crop&q=80"
                   alt="Customer"
-                  className="w-7 h-7 rounded-full border border-[#2A2E37] object-cover"
+                  className="w-7 h-7 rounded-full border border-[#16191F] object-cover"
                 />
                 <img
                   src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&auto=format&fit=crop&q=80"
                   alt="Customer"
-                  className="w-7 h-7 rounded-full border border-[#2A2E37] object-cover"
+                  className="w-7 h-7 rounded-full border border-[#16191F] object-cover"
                 />
                 <img
                   src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=60&auto=format&fit=crop&q=80"
                   alt="Customer"
-                  className="w-7 h-7 rounded-full border border-[#2A2E37] object-cover"
+                  className="w-7 h-7 rounded-full border border-[#16191F] object-cover"
                 />
               </div>
               <div className="text-xs">
@@ -370,12 +370,12 @@ export default function Pricing({ content }: { content?: any }) {
                     onMouseEnter={() => setBillingCycle("annual")}
                     className={`p-2.5 rounded-xl border cursor-pointer transition-all duration-200 ${
                       billingCycle === "annual"
-                        ? "bg-[#FEF7AF]/15 border-[#FEF7AF]/45 text-white shadow-sm scale-[1.01]"
+                        ? "bg-[#C8F031]/15 border-[#C8F031]/45 text-white shadow-sm scale-[1.01]"
                         : "bg-white/[0.02] border-white/5 hover:bg-white/[0.05] text-white/70"
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] text-[#FEF7AF] uppercase font-semibold">
+                      <span className="text-[10px] text-[#C8F031] uppercase font-semibold">
                         Yıllık Plan
                       </span>
                       <span className="text-[9px] font-bold text-emerald-300 bg-emerald-500/25 px-1 rounded">
@@ -383,7 +383,7 @@ export default function Pricing({ content }: { content?: any }) {
                       </span>
                     </div>
                     <div className="flex items-baseline gap-1 mt-0.5">
-                      <span className="text-base font-bold text-[#FEF7AF]">
+                      <span className="text-base font-bold text-[#C8F031]">
                         {currency}{activePlan.priceAnnual}
                       </span>
                       <span className="text-[10px] text-white/50">/ay</span>
@@ -408,7 +408,7 @@ export default function Pricing({ content }: { content?: any }) {
               {/* Grovia Yellow Pill CTA Button */}
               <a
                 href={activePlan.ctaHref || "#contact"}
-                className="grovia-btn-yellow w-full justify-between py-3.5 px-6 rounded-full font-medium text-[#1A1A1A] mb-8 group"
+                className="grovia-btn-yellow w-full justify-between py-3.5 px-6 rounded-full font-medium text-[#0F1115] mb-8 group"
               >
                 <span>{activePlan.cta}</span>
                 <span className="arrow-capsule">
@@ -423,7 +423,7 @@ export default function Pricing({ content }: { content?: any }) {
                 </span>
                 {activePlan.features.map((feat: string, i: number) => (
                   <div key={i} className="flex items-center gap-3 text-sm text-white/90">
-                    <Check className="w-4 h-4 text-[#FEF7AF] shrink-0" />
+                    <Check className="w-4 h-4 text-[#C8F031] shrink-0" />
                     <span>{feat}</span>
                   </div>
                 ))}

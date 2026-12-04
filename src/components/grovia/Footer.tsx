@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CornerDownRight } from "lucide-react";
+import CiCursorLogo from "@/components/brand/CiCursorLogo";
+import { MAIN_PRODUCTS, OTHER_PRODUCTS, REGIONS, SITE_NAV } from "@/lib/products";
+import { ProductMark } from "@/components/brand/ProductMarks";
 
 export default function Footer({ content }: { content?: any }) {
   const [emailInput, setEmailInput] = useState("");
@@ -21,7 +23,7 @@ export default function Footer({ content }: { content?: any }) {
   const newsletterTitle =
     content?.footer?.newsletterTitle ||
     content?.contact?.newsletterTitle ||
-    "MICE & Acente Bültenine Kaydolun";
+    "Bültene kaydolun";
 
   const newsletterButtonText =
     content?.buttons?.newsletterSubmitText ||
@@ -40,48 +42,6 @@ export default function Footer({ content }: { content?: any }) {
     }
   };
 
-  const col1Title = content?.footer?.col1Title || "Sayfalar";
-  const defaultNavLinks = [
-    { label: "Ana Sayfa", href: "/" },
-    { label: "Hakkımızda", href: "/#process" },
-    { label: "Özellikler", href: "/#features" },
-    { label: "Fiyatlandırma", href: "/#pricing" },
-    { label: "Blog", href: "/blog" },
-  ];
-
-  let rawCol1Links =
-    Array.isArray(content?.footer?.col1Links) && content.footer.col1Links.length > 0
-      ? content.footer.col1Links
-      : Array.isArray(content?.navigation?.footerLinks) && content.navigation.footerLinks.length > 0
-      ? content.navigation.footerLinks
-      : defaultNavLinks;
-
-  if (
-    content?.blog?.enabled !== false &&
-    !rawCol1Links.some(
-      (l: any) =>
-        l.href === "/blog" ||
-        l.href === "#blog" ||
-        l.label?.trim().toLowerCase() === "blog"
-    )
-  ) {
-    rawCol1Links = [...rawCol1Links, { label: "Blog", href: "/blog" }];
-  }
-
-  const col1Links = rawCol1Links.map((l: any) => ({
-    ...l,
-    href: l.href && l.href.startsWith("#") ? `/${l.href}` : l.href,
-  }));
-
-  const col2Title = content?.footer?.col2Title;
-  const col2Links =
-    Array.isArray(content?.footer?.col2Links) && content.footer.col2Links.length > 0
-      ? content.footer.col2Links.map((l: any) => ({
-          ...l,
-          href: l.href && l.href.startsWith("#") ? `/${l.href}` : l.href,
-        }))
-      : null;
-
   const socials = content?.footer?.socials || {
     twitter: "https://x.com",
     instagram: "https://instagram.com",
@@ -91,175 +51,145 @@ export default function Footer({ content }: { content?: any }) {
   const legalLinks = Array.isArray(content?.footer?.legalLinks) ? content.footer.legalLinks : [];
 
 
+  const socialItems = [
+    {
+      key: "linkedin",
+      href: socials.linkedin,
+      label: "LinkedIn",
+      path: "M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.6 1.6 0 1 0-.01-3.2 1.6 1.6 0 0 0 .01 3.2m1.4 9.74v-8.37H5.06v8.37z",
+    },
+    {
+      key: "twitter",
+      href: socials.twitter,
+      label: "X",
+      path: "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z",
+    },
+  ].filter(
+    (s) => s.href && !["https://x.com", "https://linkedin.com", "https://instagram.com"].includes(s.href.replace(/\/$/, ""))
+  );
+
+  const phone = content?.footer?.phone || content?.brand?.contactPhone;
+
+  const linkCls = "text-[14px] text-white/70 hover:text-[#F4F3EF] transition-colors";
+  const products = [...MAIN_PRODUCTS, ...OTHER_PRODUCTS];
+
   return (
-    <footer className="w-full bg-transparent px-3 sm:px-6 max-w-7xl mx-auto pb-8">
-      {/* Soft Light Container matching Grovia Screenshot 11 */}
-      <div className="bg-[#EBE7E2] rounded-[2.5rem] p-8 sm:p-12 md:p-16 lg:p-20 border border-[#DDD8D1] shadow-xs">
-        {/* Top Half: Newsletter & Navigation */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-16 border-b border-[#D8D3CB] items-start">
-          {/* Newsletter Box */}
-          <div className={`${col2Links ? "md:col-span-6" : "md:col-span-8"} space-y-4`}>
-            <h3 className="custom-section-title text-2xl sm:text-3xl md:text-4xl font-normal text-[#1A1A1A] tracking-tight">
-              {newsletterTitle}
-            </h3>
+    <footer className="bg-[#0F1115] text-[#F4F3EF]">
+      <div className="grovia-container pt-16 sm:pt-20 pb-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-white/10">
+          <div className="md:col-span-5">
+            <Link href="/" aria-label="CODEICON ana sayfa" className="inline-block text-[19px]">
+              <CiCursorLogo tone="paper" markClassName="h-6 w-auto" />
+            </Link>
+            <p className="mt-5 text-[15px] text-white/60 leading-relaxed max-w-sm">
+              Karmaşık operasyonlar için <span className="ci-accent text-white/85">sakin</span> işletim sistemleri.
+            </p>
 
-            {subscribed ? (
-              <div className="inline-block px-5 py-2.5 rounded-full bg-white text-emerald-700 text-xs sm:text-sm font-medium border border-emerald-300">
-                {newsletterSuccess}
-              </div>
-            ) : (
-              <form
-                onSubmit={handleSubscribe}
-                className="bg-white/90 border border-[#D5D0C9] rounded-full p-1.5 flex items-center max-w-md shadow-xs focus-within:border-[#1A1A1A] transition-colors"
-              >
-                <input
-                  type="email"
-                  required
-                  placeholder="name@email.com"
-                  value={emailInput}
-                  onChange={(e) => setEmailInput(e.target.value)}
-                  className="bg-transparent px-4 py-2 text-xs sm:text-sm text-[#1A1A1A] placeholder:text-[#A09A93] focus:outline-none flex-1"
-                />
-                <button
-                  type="submit"
-                  className="bg-[#1A1A1A] hover:bg-neutral-800 text-white rounded-full px-5 sm:px-6 py-2 text-xs sm:text-sm font-medium transition cursor-pointer shrink-0"
+            <div className="mt-10">
+              <div className="ci-eyebrow ci-eyebrow--dark mb-3">{newsletterTitle}</div>
+              {subscribed ? (
+                <div className="inline-flex items-center gap-2 text-sm text-[#C8F031]" role="status">
+                  <span className="w-2 h-2 rounded-full bg-[#C8F031]" />
+                  {newsletterSuccess}
+                </div>
+              ) : (
+                <form
+                  onSubmit={handleSubscribe}
+                  className="flex items-center gap-3 max-w-sm border-b border-white/25 focus-within:border-white transition-colors"
                 >
-                  {newsletterButtonText}
-                </button>
-              </form>
-            )}
-          </div>
-
-          {/* Navigation Column 1 */}
-          <div className={`${col2Links ? "md:col-span-3" : "md:col-span-4"} flex flex-col md:items-end`}>
-            <div className="flex items-center gap-1.5 text-xs text-[#7A7570] font-medium mb-3">
-              <CornerDownRight className="w-3.5 h-3.5" />
-              <span>{col1Title}</span>
+                  <input
+                    type="email"
+                    required
+                    aria-label="E-posta adresiniz"
+                    placeholder="ad@sirket.com"
+                    value={emailInput}
+                    onChange={(e) => setEmailInput(e.target.value)}
+                    className="bg-transparent py-3 text-[15px] text-[#F4F3EF] placeholder:text-white/30 focus:outline-none flex-1 min-w-0"
+                  />
+                  <button type="submit" className="text-sm font-semibold text-[#F4F3EF] hover:text-[#C8F031] transition-colors shrink-0">
+                    {newsletterButtonText}
+                  </button>
+                </form>
+              )}
             </div>
-            <ul className="space-y-2 md:text-right text-sm">
-              {col1Links.map((link: any, idx: number) => (
-                <li key={idx}>
-                  <Link
-                    href={link.href || "#"}
-                    className="text-[#1A1A1A] hover:text-black font-medium transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
 
-          {/* Navigation Column 2 (if configured) */}
-          {col2Links && (
-            <div className="md:col-span-3 flex flex-col md:items-end">
-              <div className="flex items-center gap-1.5 text-xs text-[#7A7570] font-medium mb-3">
-                <CornerDownRight className="w-3.5 h-3.5" />
-                <span>{col2Title || "Platform"}</span>
-              </div>
-              <ul className="space-y-2 md:text-right text-sm">
-                {col2Links.map((link: any, idx: number) => (
-                  <li key={idx}>
-                    <Link
-                      href={link.href || "#"}
-                      className="text-[#1A1A1A] hover:text-black font-medium transition-colors"
+          <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-10">
+            <div>
+              <div className="ci-eyebrow ci-eyebrow--dark mb-4">Ürünler</div>
+              <ul className="space-y-2.5">
+                {products.map((p) => (
+                  <li key={p.key}>
+                    <a
+                      href={p.external ? p.href : `/#${p.anchor}`}
+                      target={p.external ? "_blank" : undefined}
+                      rel={p.external ? "noopener noreferrer" : undefined}
+                      className={`${linkCls} inline-flex items-center gap-2.5`}
                     >
-                      {link.label}
-                    </Link>
+                      <ProductMark productKey={p.key} className="h-4 w-4" color="#F4F3EF" />
+                      {p.name}
+                    </a>
                   </li>
                 ))}
               </ul>
             </div>
-          )}
+
+            <div>
+              <div className="ci-eyebrow ci-eyebrow--dark mb-4">Şirket</div>
+              <ul className="space-y-2.5">
+                {SITE_NAV.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className={linkCls}>
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link href="/#contact" className={linkCls}>
+                    İletişim
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div className="col-span-2 sm:col-span-1">
+              <div className="ci-eyebrow ci-eyebrow--dark mb-4">İletişim</div>
+              <ul className="space-y-2.5">
+                <li>
+                  <a href={`mailto:${email}`} className={linkCls}>
+                    {email}
+                  </a>
+                </li>
+                {phone && (
+                  <li>
+                    <a href={`tel:${phone}`} className={linkCls}>
+                      {phone}
+                    </a>
+                  </li>
+                )}
+                {REGIONS.map((r) => (
+                  <li key={r} className="text-[14px] text-white/50">
+                    {r}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
 
-        {/* Bottom Half: Social Icons, System Status, Giant Email Wordmark, Copyright */}
-        <div className="pt-10 flex flex-col justify-between">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-            {/* Social Icons */}
-            <div className="flex items-center gap-2.5">
-              {/* X / Twitter */}
-              {socials.twitter && (
-                <a
-                  href={socials.twitter}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="w-8 h-8 rounded-full bg-white border border-[#D5D0C9] flex items-center justify-center text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white transition shadow-2xs"
-                  aria-label="X (Twitter)"
-                >
-                  <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current">
-                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                  </svg>
-                </a>
-              )}
-
-              {/* Instagram */}
-              {socials.instagram && (
-                <a
-                  href={socials.instagram}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="w-8 h-8 rounded-full bg-white border border-[#D5D0C9] flex items-center justify-center text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white transition shadow-2xs"
-                  aria-label="Instagram"
-                >
-                  <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                  </svg>
-                </a>
-              )}
-
-              {/* LinkedIn */}
-              {socials.linkedin && (
-                <a
-                  href={socials.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="w-8 h-8 rounded-full bg-white border border-[#D5D0C9] flex items-center justify-center text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white transition shadow-2xs"
-                  aria-label="LinkedIn"
-                >
-                  <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current">
-                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.6 1.6 0 1 0-.01-3.2 1.6 1.6 0 0 0 .01 3.2m1.4 9.74v-8.37H5.06v8.37z" />
-                  </svg>
-                </a>
-              )}
-            </div>
-
-            {/* Live System Status Badge */}
-            {content?.footer?.showSystemStatus !== false && (
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-[#D5D0C9] text-xs font-medium text-[#2A2A2A] shadow-2xs">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>{content?.footer?.systemStatus || "Tüm Sistemler Operasyonel"}</span>
-              </div>
-            )}
-          </div>
-
-          {/* Huge Email Wordmark & Copyright / Legal Links */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <a
-              href={`mailto:${email}`}
-              className="text-3xl sm:text-5xl lg:text-6xl font-normal text-[#1A1A1A] hover:opacity-80 transition tracking-tight"
-            >
-              {email}
-            </a>
-
-            <div className="flex flex-col md:items-end gap-1.5 text-xs text-[#7A7570] font-normal">
-              {legalLinks.length > 0 && (
-                <div className="flex items-center gap-3">
-                  {legalLinks.map((link: any, idx: number) => (
-                    <a
-                      key={idx}
-                      href={link.href || "#"}
-                      className="hover:text-[#1A1A1A] underline transition"
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                </div>
-              )}
-              <span>{copyright}</span>
-            </div>
+        <div className="pt-6 flex flex-col md:flex-row md:items-center justify-between gap-4 text-[13px] text-white/45">
+          <span>{copyright}</span>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            {legalLinks.map((link: any, idx: number) => (
+              <a key={idx} href={link.href || "#"} className="hover:text-white transition-colors">
+                {link.label}
+              </a>
+            ))}
+            {socialItems.map((s) => (
+              <a key={s.key} href={s.href} target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
+                {s.label}
+              </a>
+            ))}
           </div>
         </div>
       </div>

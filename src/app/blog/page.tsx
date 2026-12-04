@@ -54,7 +54,7 @@ export default async function BlogPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F2EE] text-[#1A1A1A]">
+    <div className="min-h-screen flex flex-col bg-[#F4F3EF] text-[#0F1115]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
