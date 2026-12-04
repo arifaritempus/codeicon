@@ -1,17 +1,4 @@
-const STEPS = [
-  {
-    title: "Tanışma",
-    text: "İşinizi ve mevcut süreçlerinizi dinliyor, hangi ürünün ve hangi modüllerin size uygun olduğunu birlikte belirliyoruz.",
-  },
-  {
-    title: "Kurulum",
-    text: "Hesabınızı açıyor, verilerinizi aktarıyor ve sistemi ekibinizin çalışma düzenine göre ayarlıyoruz.",
-  },
-  {
-    title: "Kullanım",
-    text: "Ekibinizi eğitiyor, canlıya geçişte yanınızda oluyor ve sonrasında doğrudan destek veriyoruz.",
-  },
-];
+import { PROCESS_STEPS as STEPS } from "@/lib/products";
 
 export default function ProcessSteps(_props: { content?: any }) {
   return (

@@ -10,93 +10,19 @@ import Footer from "@/components/grovia/Footer";
 import SmoothScroll from "@/components/grovia/SmoothScroll";
 import type { Metadata } from "next";
 import { getSiteContent } from "@/lib/contentStore";
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-export async function generateMetadata(): Promise<Metadata> {
-  const content = await getSiteContent();
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.codeicon.co";
-  const title =
-    content?.brand?.siteTitle ||
-    "CODEICON — MICE Acente Sistemi, Kongre SaaS, ARCH OS & KKTC Bordro ERP";
-  const description =
-    content?.hero?.subtitle ||
-    "CODEICON; kurumsal MICE acente sistemi, kongre ve etkinlik SaaS platformu KONGRE, mimarlık ve şantiye platformu ARCH OS, KKTC Bordro CY ve hepp randevu ekosistemini sunan yeni nesil bulut yazılımlarıdır.";
-
-  return {
-    title,
-    description,
-    keywords: [
-      "MICE acente sistemi",
-      "MICE yönetim sistemi",
-      "online MICE sistemi",
-      "MICE programı",
-      "MICE acente yazılımı",
-      "turizm acente otomasyonu",
-      "kongre yönetim sistemi",
-      "kongre yazılımı",
-      "abstract bildiri yönetim sistemi",
-      "etkinlik yönetim platformu",
-      "TCMB kur sabitleme acente",
-      "acente rooming list",
-      "transfer görev emri otomasyonu",
-      "ARCH OS",
-      "mimarlık ofis yazılımı",
-      "mimarlık proje yönetim sistemi",
-      "şantiye takip programı",
-      "taşeron hakediş programı",
-      "tasarım dondurma design freeze",
-      "KKTC bordro programı",
-      "BORDRO CY",
-      "KKTC stopaj beyannamesi VD 17a",
-      "KKTC sigorta prim bordrosu SS14",
-      "CODEICON",
-    ],
-    alternates: {
-      canonical: baseUrl,
-      types: {
-        "text/plain": "/llms.txt",
-      },
-    },
-    openGraph: {
-      type: "website",
-      locale: "tr_TR",
-      url: baseUrl,
-      title,
-      description,
-      siteName: "CODEICON",
-      images: [
-        {
-          url: `${baseUrl}/images/mockups/dashboard.png`,
-          width: 1200,
-          height: 630,
-          alt: "CODEICON Teknoloji Ekosistemi",
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [`${baseUrl}/images/mockups/dashboard.png`],
-    },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-      },
-    },
-    icons: {
-      icon: [{ url: "/brand/ci-cursor-mark.svg", type: "image/svg+xml" }, { url: "/favicon.ico" }],
-    },
-  };
-}
+export const metadata: Metadata = {
+  title: { absolute: SITE_TITLE },
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: SITE_URL,
+    types: { "text/plain": "/llms.txt" },
+  },
+};
 
 export default async function Home() {
   const content = await getSiteContent();
