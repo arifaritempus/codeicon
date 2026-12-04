@@ -51,167 +51,7 @@ export async function sendContactEmail(payload: ContactMailPayload) {
     timeZone: "Europe/Istanbul",
   });
 
-  // Premium, modern Grovia-styled responsive HTML email
-  const html = `<!DOCTYPE html>
-<html lang="tr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Yeni İletişim Formu Mesajı</title>
-</head>
-<body style="margin: 0; padding: 0; background-color: #F4F2EE; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; color: #1A1A1A;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #F4F2EE; padding: 40px 16px;">
-    <tr>
-      <td align="center">
-        <!-- Main Card Container -->
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width: 600px; background-color: #FFFFFF; border-radius: 28px; border: 1px solid #E6E1DC; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05); overflow: hidden;">
-          
-          <!-- Top Accent Bar (Grovia Signature Dark & Gold) -->
-          <tr>
-            <td style="background: linear-gradient(90deg, #1A1A1A 0%, #2A2E37 60%, #594C00 100%); height: 6px;"></td>
-          </tr>
-
-          <!-- Header Section -->
-          <tr>
-            <td style="padding: 36px 36px 24px 36px; border-bottom: 1px solid #F0ECE6;">
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
-                <tr>
-                  <td>
-                    <!-- Brand Pill Badge -->
-                    <span style="display: inline-block; padding: 5px 12px; background-color: #FEF7AF; color: #594C00; font-size: 11px; font-weight: 700; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em;">
-                      Yeni İletişim Talebi
-                    </span>
-                    <h1 style="margin: 14px 0 6px 0; font-size: 24px; font-weight: 700; color: #1A1A1A; letter-spacing: -0.03em; line-height: 1.25;">
-                      Web Sitesinden Yeni Mesaj Var
-                    </h1>
-                    <p style="margin: 0; font-size: 13px; color: #7A7570;">
-                      ${dateFormatted} tarihinde web sitesi iletişim formundan gönderildi.
-                    </p>
-                  </td>
-                  <td align="right" valign="top" style="width: 52px;">
-                    <div style="width: 48px; height: 48px; border-radius: 14px; background-color: #1A1A1A; display: inline-block; text-align: center; line-height: 48px; color: #FEF7AF; font-size: 20px; font-weight: bold;">
-                      ✉
-                    </div>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-
-          <!-- Contact Details Grid -->
-          <tr>
-            <td style="padding: 28px 36px 12px 36px;">
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
-                
-                <!-- Ad Soyad -->
-                <tr>
-                  <td style="padding-bottom: 16px;">
-                    <div style="font-size: 10px; font-weight: 700; color: #8C8C8C; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;">
-                      Gönderen Kişi
-                    </div>
-                    <div style="font-size: 16px; font-weight: 600; color: #1A1A1A;">
-                      ${escapeHtml(payload.name || "Belirtilmedi")}
-                    </div>
-                  </td>
-                </tr>
-
-                <!-- E-Posta -->
-                <tr>
-                  <td style="padding-bottom: 16px;">
-                    <div style="font-size: 10px; font-weight: 700; color: #8C8C8C; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;">
-                      E-Posta Adresi
-                    </div>
-                    <div style="font-size: 15px; color: #1A1A1A;">
-                      <a href="mailto:${escapeHtml(payload.email)}" style="color: #1A1A1A; font-weight: 600; text-decoration: underline;">
-                        ${escapeHtml(payload.email)}
-                      </a>
-                    </div>
-                  </td>
-                </tr>
-
-                ${
-                  payload.phone
-                    ? `<!-- Telefon -->
-                <tr>
-                  <td style="padding-bottom: 16px;">
-                    <div style="font-size: 10px; font-weight: 700; color: #8C8C8C; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;">
-                      Telefon Numarası
-                    </div>
-                    <div style="font-size: 15px; font-weight: 600; color: #1A1A1A;">
-                      <a href="tel:${escapeHtml(payload.phone)}" style="color: #1A1A1A; text-decoration: none;">
-                        ${escapeHtml(payload.phone)}
-                      </a>
-                    </div>
-                  </td>
-                </tr>`
-                    : ""
-                }
-
-                ${
-                  payload.company
-                    ? `<!-- Firma / Acente -->
-                <tr>
-                  <td style="padding-bottom: 16px;">
-                    <div style="font-size: 10px; font-weight: 700; color: #8C8C8C; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;">
-                      Firma / Acente Adı
-                    </div>
-                    <div style="font-size: 15px; font-weight: 600; color: #1A1A1A;">
-                      ${escapeHtml(payload.company)}
-                    </div>
-                  </td>
-                </tr>`
-                    : ""
-                }
-
-              </table>
-            </td>
-          </tr>
-
-          <!-- Message Box Section -->
-          <tr>
-            <td style="padding: 0 36px 32px 36px;">
-              <div style="font-size: 10px; font-weight: 700; color: #8C8C8C; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px;">
-                Operasyonel Talep & Mesaj İçeriği
-              </div>
-              <div style="background-color: #FAF9F6; border: 1px solid #EAE6E1; border-left: 4px solid #1A1A1A; border-radius: 16px; padding: 18px 22px; font-size: 14px; line-height: 1.6; color: #2A2A2A; white-space: pre-wrap; font-family: inherit;">
-${escapeHtml(payload.message)}
-              </div>
-            </td>
-          </tr>
-
-          <!-- Action Button Row -->
-          <tr>
-            <td style="padding: 0 36px 36px 36px;">
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
-                <tr>
-                  <td align="center" style="background-color: #1A1A1A; border-radius: 999px;">
-                    <a href="mailto:${escapeHtml(payload.email)}?subject=Re:%20CODEICON%20%C4%B0leti%C5%9Fim%20Talebiniz" style="display: block; padding: 14px 28px; color: #FFFFFF; font-size: 13px; font-weight: 700; text-decoration: none; text-align: center; letter-spacing: 0.02em;">
-                      Bu Mesajı E-Posta ile Yanıtla &rarr;
-                    </a>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-
-          <!-- Footer Section -->
-          <tr>
-            <td style="background-color: #FAF9F6; padding: 22px 36px; border-top: 1px solid #F0ECE6; text-align: center;">
-              <p style="margin: 0 0 6px 0; font-size: 12px; font-weight: 600; color: #1A1A1A;">
-                CODEICON — MICE & Seyahat Acentesi İşletim Sistemi
-              </p>
-              <p style="margin: 0; font-size: 11px; color: #8C8C8C;">
-                Bu bildirim codeicon.co üzerindeki iletişim formundan otomatik olarak üretilmiştir.
-              </p>
-            </td>
-          </tr>
-
-        </table>
-      </td>
-    </tr>
-  </table>
-</body>
-</html>`;
+  const html = buildContactEmailHtml(payload, dateFormatted);
 
   const text = `Yeni İletişim Formu Mesajı (${dateFormatted})
 --------------------------------------------------
@@ -413,6 +253,179 @@ export async function sendContractSignedEmails(payload: ContractSignedMailPayloa
   }
 
   return results;
+}
+
+/* ==========================================================================
+   CODEICON kurumsal kimlik v4.1 — e-posta şablonları
+   Sıcak Kâğıt #F4F3EF · Mürekkep #0F1115 · Canlı Lime #C8F031
+   ========================================================================== */
+
+const EMAIL_BRAND = {
+  paper: "#F4F3EF",
+  paperMuted: "#EAE8E1",
+  surface: "#FFFFFF",
+  ink: "#0F1115",
+  inkSoft: "#4B4F58",
+  line: "#E2E0D9",
+  accent: "#C8F031",
+  font: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
+  logoUrl: "https://www.codeicon.co/brand/email/codeicon-logo@2x.png",
+  siteUrl: "https://www.codeicon.co",
+};
+
+/** Route, mesajın başına "[İlgilenilen Sistem: X]" ekliyor; e-postada ayrı alan olarak gösterilir. */
+function splitSystemFromMessage(message: string): { system: string | null; body: string } {
+  const match = message.match(/^\[İlgilenilen Sistem: ([^\]]+)\]\s*\n*/);
+  if (!match) return { system: null, body: message };
+  return { system: match[1].trim(), body: message.slice(match[0].length) };
+}
+
+export function buildContactEmailHtml(payload: ContactMailPayload, dateFormatted: string): string {
+  const b = EMAIL_BRAND;
+  const { system, body } = splitSystemFromMessage(payload.message || "");
+
+  const row = (label: string, valueHtml: string) => `
+                <tr>
+                  <td style="padding: 14px 0; border-bottom: 1px solid ${b.line}; width: 34%; vertical-align: top; font-size: 13px; color: ${b.inkSoft};">${label}</td>
+                  <td style="padding: 14px 0; border-bottom: 1px solid ${b.line}; vertical-align: top; font-size: 15px; font-weight: 600; color: ${b.ink};">${valueHtml}</td>
+                </tr>`;
+
+  const rows = [
+    row("Ad Soyad", escapeHtml(payload.name || "Belirtilmedi")),
+    row(
+      "E-posta",
+      `<a href="mailto:${escapeHtml(payload.email)}" style="color: ${b.ink}; text-decoration: underline;">${escapeHtml(payload.email)}</a>`
+    ),
+    payload.phone
+      ? row(
+          "Telefon",
+          `<a href="tel:${escapeHtml(payload.phone)}" style="color: ${b.ink}; text-decoration: none;">${escapeHtml(payload.phone)}</a>`
+        )
+      : "",
+    payload.company ? row("Firma", escapeHtml(payload.company)) : "",
+  ].join("");
+
+  const replySubject = encodeURIComponent("Re: CODEICON talebiniz");
+
+  return `<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="supported-color-schemes" content="light">
+  <title>Yeni talep — CODEICON</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: ${b.paper}; font-family: ${b.font}; color: ${b.ink}; -webkit-font-smoothing: antialiased;">
+  <div style="display: none; max-height: 0; overflow: hidden; opacity: 0;">${escapeHtml(payload.name || "")}${system ? ` · ${escapeHtml(system)}` : ""} — web sitesinden yeni talep</div>
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: ${b.paper};">
+    <tr>
+      <td align="center" style="padding: 40px 16px;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width: 600px;">
+
+          <!-- Kart -->
+          <tr>
+            <td style="background-color: ${b.surface}; border: 1px solid ${b.line}; border-radius: 16px; overflow: hidden;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+
+                <!-- Logo -->
+                <tr>
+                  <td style="padding: 28px 32px 24px 32px; border-bottom: 1px solid ${b.line};">
+                    <a href="${b.siteUrl}" style="text-decoration: none;">
+                      <img src="${b.logoUrl}" width="140" height="25" alt="CODEICON" style="display: block; border: 0; width: 140px; height: auto;">
+                    </a>
+                  </td>
+                </tr>
+
+                <!-- Başlık -->
+                <tr>
+                  <td style="padding: 28px 32px 8px 32px;">
+                    <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: ${b.inkSoft};">
+                      <span style="display: inline-block; width: 8px; height: 8px; background-color: ${b.accent}; border-radius: 8px; margin-right: 8px; vertical-align: 1px;"></span>Yeni talep
+                    </div>
+                    <h1 style="margin: 16px 0 6px 0; font-size: 24px; line-height: 1.25; font-weight: 700; letter-spacing: -0.02em; color: ${b.ink};">
+                      Web sitesinden yeni bir talep geldi
+                    </h1>
+                    <p style="margin: 0; font-size: 13px; color: ${b.inkSoft};">${dateFormatted}</p>
+                  </td>
+                </tr>
+
+                ${
+                  system
+                    ? `<!-- İlgilenilen ürün -->
+                <tr>
+                  <td style="padding: 20px 32px 0 32px;">
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="background-color: ${b.ink}; border-radius: 8px;">
+                      <tr>
+                        <td style="padding: 9px 0 9px 14px; font-size: 0; line-height: 0;">
+                          <span style="display: inline-block; width: 7px; height: 7px; background-color: ${b.accent}; border-radius: 7px;">&nbsp;</span>
+                        </td>
+                        <td style="padding: 9px 14px 9px 8px; font-size: 13px; font-weight: 600; color: ${b.paper};">${escapeHtml(system)}</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>`
+                    : ""
+                }
+
+                <!-- Bilgiler -->
+                <tr>
+                  <td style="padding: 16px 32px 0 32px;">
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">${rows}
+                    </table>
+                  </td>
+                </tr>
+
+                <!-- Mesaj -->
+                <tr>
+                  <td style="padding: 24px 32px 0 32px;">
+                    <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: ${b.inkSoft}; margin-bottom: 10px;">Mesaj</div>
+                    <div style="background-color: ${b.paper}; border-radius: 12px; padding: 18px 20px; font-size: 15px; line-height: 1.65; color: ${b.ink}; white-space: pre-wrap; word-break: break-word;">${escapeHtml(body)}</div>
+                  </td>
+                </tr>
+
+                <!-- Yanıtla -->
+                <tr>
+                  <td style="padding: 28px 32px 32px 32px;">
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                      <tr>
+                        <td style="background-color: ${b.ink}; border-radius: 10px;">
+                          <a href="mailto:${escapeHtml(payload.email)}?subject=${replySubject}" style="display: inline-block; padding: 13px 22px; font-size: 14px; font-weight: 600; color: ${b.paper}; text-decoration: none;">
+                            Yanıtla &rarr;
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+
+                <!-- Lime çizgi -->
+                <tr>
+                  <td style="height: 4px; background-color: ${b.accent}; font-size: 0; line-height: 0;">&nbsp;</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Alt bilgi -->
+          <tr>
+            <td style="padding: 24px 4px 0 4px;">
+              <p style="margin: 0 0 4px 0; font-size: 13px; font-weight: 600; color: ${b.ink};">
+                Karmaşık operasyonlar için sakin işletim sistemleri.
+              </p>
+              <p style="margin: 0; font-size: 12px; line-height: 1.6; color: ${b.inkSoft};">
+                Bu bildirim <a href="${b.siteUrl}" style="color: ${b.inkSoft};">codeicon.co</a> iletişim formundan otomatik olarak gönderildi.
+                Doğrudan yanıtladığınızda yanıt gönderene ulaşır.
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
 }
 
 function escapeHtml(str: string): string {
