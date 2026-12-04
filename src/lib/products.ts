@@ -63,6 +63,22 @@ export const OTHER_PRODUCTS: Product[] = [
 
 export const REGIONS = ["Türkiye", "K.K.T.C.", "Birleşik Arap Emirlikleri"];
 
+/** "Nasıl çalışıyoruz" adımları — sitede ve llms.txt'de aynı metin. */
+export const PROCESS_STEPS = [
+  {
+    title: "Tanışma",
+    text: "İşinizi ve mevcut süreçlerinizi dinliyor, hangi ürünün ve hangi modüllerin size uygun olduğunu birlikte belirliyoruz.",
+  },
+  {
+    title: "Kurulum",
+    text: "Hesabınızı açıyor, verilerinizi aktarıyor ve sistemi ekibinizin çalışma düzenine göre ayarlıyoruz.",
+  },
+  {
+    title: "Kullanım",
+    text: "Ekibinizi eğitiyor, canlıya geçişte yanınızda oluyor ve sonrasında doğrudan destek veriyoruz.",
+  },
+];
+
 export const SITE_NAV = [
   { label: "Ürünler", href: "/#products" },
   { label: "Yaklaşım", href: "/#process" },
